@@ -1,0 +1,141 @@
+.presets { margin:13px 0 10px }
+.concept { margin-top:12px }
+#comparison { color:var(--ink); margin:15px 0 12px; font-variant-numeric:tabular-nums }
+.compared { background:#fcf5ee; color:#92421c }
+.compared th:first-child { font-weight:700 }
+.compared .bar i { background:#b0562d }
+#demo h2 { margin-bottom:0 }
+#demo-intro { margin-top:6px }
+#reset { font-size:15px }
+.experiment { display:grid; grid-template-columns:1.24fr 1fr; gap:4%; align-items:center; padding:12px 0 16px; border-block:1px solid var(--rule) }
+#plane { width:100%; height:auto; display:block; cursor:crosshair; touch-action:none; user-select:none; -webkit-user-select:none }
+#plane:active { cursor:grabbing }
+.point-label { paint-order:stroke; stroke:white; stroke-width:3px; stroke-linejoin:round }
+.hint { font-size:14px; text-align:center; color:var(--muted); margin-top:5px }
+.readout { font-variant-numeric:tabular-nums }
+.vector-values { font:18px var(--math); color:var(--link) }
+.sliders { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:7px 0 13px }
+.sliders label { display:flex; gap:9px; align-items:center; min-width:0; font-family:var(--math) }
+.sliders input { min-width:0; width:100%; accent-color:var(--link); height:26px; margin:0; cursor:ew-resize }
+.metric { margin:10px 0; font-size:15px }
+.metric strong { font-size:18px }
+.track { position:relative; height:7px; background:#e4ebf1; margin:4px 0; border-radius:3px }
+.track div { height:100%; background:var(--link); border-radius:inherit }
+.track i { position:absolute; left:67.30769%; width:2px; top:-4px; bottom:-4px; background:#84350e }
+.scale { position:relative; font-size:13px; color:var(--muted) }
+.scale span:nth-child(3) { margin-left:auto }
+.scale span:nth-last-child(2):not(:first-child) { position:absolute; left:67.30769%; transform:translateX(-50%); white-space:nowrap }
+#outcome { padding-left:13px; border-left:3px solid; margin-top:20px; min-height:94px }
+#outcome p { margin-top:3px; font-size:15px }
+#round { margin-top:14px }
+#round summary { font-size:16px }
+@media(max-width:760px) {
+  .experiment { grid-template-columns:minmax(0,1fr); gap:15px }
+  .geometry { max-width:460px; width:100%; margin:auto }
+  .hint { font-size:13px }
+  .round-table { font-size:13px }
+  #outcome { min-height:auto; margin-top:12px }
+  #demo .presets { display:grid; grid-template-columns:repeat(3,1fr) }
+  .presets button { height:100%; padding:7px 4px }
+  .metric { margin:4px 0 }
+  .sliders { margin:5px 0 }
+}
+@media(max-width:405px) {
+  #demo h2 { font-size:21px }
+  .round-table,.round-table thead th { font-size:12px }
+  .round-table th,.round-table td { padding:6px 2px }
+  #reset { font-size:14px }
+}
+
+.math .opening { margin-top:26px }
+.math h1 { margin:5px 0 10px }
+.math h2 { margin-bottom:10px }
+.math .controls { gap:10px; margin:15px 0 }
+.math section { margin-top:28px }
+.math #judge { margin-top:18px }
+.math .choice span { font-size:15px; color:var(--muted); margin-right:6px }
+.math .choice button { padding-inline:11px }
+.grading,.curve,.overlap-grid { display:grid; grid-template-columns:.94fr 1.15fr; gap:30px; align-items:start }
+.grading { border-block:1px solid var(--rule); padding:22px 0 16px }
+.grading>div+div,.comparison { border-left:1px solid var(--rule); padding-left:29px }
+.answers { display:flex; margin:14px 0 15px; gap:34px; color:var(--muted); font-size:14px }
+#polynomial { font:19px/1.4 var(--math); margin-top:3px }
+.answers strong { display:block; margin-top:2px; color:var(--ink); font:28px/1.25 var(--math) }
+.answers div+div { border-left:1px solid var(--rule); padding-left:34px }
+.answers div+div strong { color:var(--rust) }
+.both .answers div+div strong { color:var(--green) }
+#judgment { margin-top:11px; font-size:15px; min-height:44px }
+.rejected { color:var(--rust) }
+.accepted { color:var(--green) }
+#scoreNote { margin:13px 0 10px }
+.math h2,.math h3 { text-wrap:pretty }
+.draws h2 { font-size:18px; font-weight:700; margin-bottom:18px; letter-spacing:0 }
+.draw-row { display:grid; grid-template-columns:50px minmax(0,1fr) 46px; font-size:15px; align-items:center; gap:7px; margin:13px 0 }
+.draw-row b { text-align:right; font-variant-numeric:tabular-nums }
+.dots { display:grid; grid-template-columns:repeat(16,minmax(0,1fr)); gap:4px }
+.dot-key { display:flex; flex-wrap:wrap; gap:5px 17px; font-size:13px; color:var(--muted); margin-top:16px }
+.dots i,.dot-key i { display:inline-block; aspect-ratio:1; border-radius:50%; background:#dae1e9 }
+.dot-key i { width:11px; margin-right:5px; vertical-align:-1px }
+.dot-key>span { white-space:nowrap }
+.draws i.hit { background:#174e88 }
+.draws i.swap { border:1.5px solid #b15a30; background:linear-gradient(135deg,transparent 42%,#b15a30 42% 58%,transparent 58%) }
+.both .draws i.swap { border:1px solid #00695b; background:#0c7e71; border-radius:3px }
+#item-note { margin-top:12px }
+.math .small,.math .note { font-size:14px; color:var(--muted) }
+.math details { padding:9px 0; margin:0; border-bottom:1px solid var(--rule) }
+.math summary { font-size:16px }
+.math details p { font-size:15px }
+.curve { grid-template-columns:1.36fr 1fr; gap:24px; margin:23px 0 15px }
+.comparison { font-variant-numeric:tabular-nums; padding:5px 0 7px 24px }
+#delta { font-size:21px; margin:17px 0 8px }
+.legend { display:flex; flex-wrap:wrap; gap:4px 21px; font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; justify-content:center }
+.base { color:#185aa5 }
+.grpo { color:#a3481d }
+#chart { display:block; width:100%; cursor:pointer }
+.axis { text-align:center }
+#strip { display:flex; gap:2px; height:20px; margin:16px 0 }
+#strip span { min-width:2px }
+.overlap-grid { grid-template-columns:1fr 1fr; gap:42px }
+#pairs i { display:inline-block; width:10px; height:10px; margin-right:8px }
+#pairs th { padding-left:0 }
+#case { margin:13px 0 }
+#example { display:grid; gap:5px; font-size:15px; font-variant-numeric:tabular-nums }
+@media(max-width:800px) {
+  .grading,.curve,.overlap-grid { grid-template-columns:1fr; gap:16px }
+  .grading>div+div,.comparison { border:none; border-top:1px solid var(--rule); padding:15px 0 0 }
+  .curve>div,.grading>div { min-width:0 }
+  .draws,.curve>div:first-child { width:100%; max-width:500px }
+  .math .controls { justify-content:flex-start; gap:10px 24px }
+  .math #judge .controls { justify-content:space-between }
+  .math .choice button { font-size:14px; padding-inline:9px }
+  .math #judge .choice button { flex-grow:1 }
+  .math #judge .choice { min-width:0 }
+  .draw-row { grid-template-columns:42px minmax(0,1fr) 42px; font-size:14px; gap:5px }
+  .dots { gap:3px }
+  #judgment { min-height:0 }
+  .math .opening { margin-top:18px }
+  .math h1 { font-size:29px }
+  .grading { padding:15px 0 }
+  .answers { gap:23px; margin:8px 0 12px }
+  .answers div+div { padding-left:24px }
+  .math section { margin-top:21px }
+}
+@media(max-width:365px) {
+  .math .choice button { padding-inline:7px; font-size:13px }
+  .dots { gap:2px }
+  .dot-key { gap:5px 8px; font-size:12px }
+  .legend { font-size:14px; gap:12px }
+}
+@media(max-width:455px) {
+  #chart text { font-size:20px }
+  #chart text[text-anchor="end"] { font-size:18px; transform:translateX(6px) }
+  #plane text { font-size:17px }
+  #plane .point-label text { font-size:18px }
+  #demo .between:first-child { gap:4px }
+  #demo-intro { font-size:15px }
+  #demo h2 { font-size:20px }
+  .readout .metric { margin-block:9px }
+  #budget button { min-width:31px }
+  #budget { gap:4px }
+  .dot-key { gap:4px 10px; font-size:12px }
+}

@@ -6,25 +6,123 @@
 <title>FUSE · Fairness-aware Update Screening · Tiantong Sun</title>
 <meta name="description" content="An interactive guide to FUSE in q-fair federated learning. Compare eight methods on four datasets, inspect seed counts and run the PyTorch server code.">
 <link rel="canonical" href="https://tiantongsun-hub.github.io/fuse.html">
-<link rel="stylesheet" href="research.css">
+<link rel="stylesheet" href="research.css?v=academic1">
+<link rel="stylesheet" href="notes.css?v=academic1">
 </head>
 <body id="top">
-<header class="page-head"><a href="index.html">← Tiantong Sun</a><nav aria-label="FUSE"><a href="#method">Method</a><a href="#results">Benchmarks</a><a href="#next">Open question</a><a href="https://github.com/tiantongsun-hub/fuse-qffl">Code ↗</a></nav></header>
+<a class="skip" href="#demo">Skip to interactive example</a>
+<header class="page-head"><a href="index.html">← Tiantong Sun</a><nav aria-label="FUSE"><a href="#demo">Demo</a><a href="#geometry">Derivation</a><a href="#results">Benchmarks</a><a href="#next">Open question</a></nav></header>
 <main class="project">
   <div class="opening">
-    <div class="kicker">Research note &nbsp; / &nbsp; Federated learning &nbsp; / &nbsp; 2026</div>
     <h1>FUSE: Fairness-aware Update Screening against Byzantine Exploitation in <i>q</i>-Fair Federated Learning</h1>
     <p class="byline"><strong>Tiantong Sun</strong>, Jinlin Liu, Xingru Wei, Zequan Fang, Wei Chen, Qiang Yang, Xiaojin Zhang</p>
-    <p class="lead">A client doing poorly gets more influence in fairness-aware training. What stops a malicious client from taking advantage of that same rule?</p>
-    <div class="links"><a href="https://arxiv.org/abs/2610.20264">arXiv</a><a href="https://arxiv.org/pdf/2610.20264">Paper (PDF)</a><a href="https://github.com/tiantongsun-hub/fuse-qffl">PyTorch code</a><a href="index.html#demo">Interactive example</a><a href="FUSE-Tiantong-Sun.pdf">One-page summary</a><a href="fuse.bib" download>BibTeX</a></div>
+    <div class="links"><a href="https://arxiv.org/abs/2610.20264">arXiv</a><a href="https://arxiv.org/pdf/2610.20264">Paper (PDF)</a><a href="https://github.com/tiantongsun-hub/fuse-qffl">PyTorch code</a><a href="#results">Benchmarks</a><a href="FUSE-Tiantong-Sun.pdf">One-page summary</a><a href="fuse.bib" download>BibTeX</a></div>
   </div>
+  <section id="demo" aria-labelledby="demo-title">
+    <div class="between">
+      <h2 id="demo-title">Which update passes?</h2>
+      <button id="reset" type="button" title="Restore the published example">↺ Reset</button>
+    </div>
+    <p id="demo-intro">FUSE drops two of five clients. It checks coefficient mass first, then ranks the rest by relative distance from the cone. A and B show the first two coordinates used for screening.</p>
+    <div class="choice presets" role="group" aria-label="Compare updates">
+      <button type="button" data-case="flip" aria-pressed="true">Same length</button>
+      <button type="button" data-case="double" aria-pressed="false">B = 2 × A</button>
+      <button type="button" data-case="triple" aria-pressed="false">B = 3 × A</button>
+    </div>
+    <div class="experiment">
+      <div class="geometry">
+        <svg id="plane" viewBox="0 0 410 314" role="img" aria-labelledby="plot-title plot-desc">
+          <title id="plot-title">FUSE projection and screening in two dimensions</title>
+          <desc id="plot-desc">A is at (4, 3) and B is at (4, −3). B projects to (4, 0).</desc>
+          <defs>
+            <pattern id="grid" width="17" height="17" x="116" y="204" patternUnits="userSpaceOnUse">
+              <path d="M17 0H0V17" fill="none" stroke="#a3b9d3" stroke-width=".8"/>
+            </pattern>
+            <marker id="reference" viewBox="0 0 9 9" markerWidth="4.5" markerHeight="4.5" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#1759a4"/></marker>
+          </defs>
+          <path d="M116 204V34H388V204Z" fill="#deedfe"/>
+          <path d="M243.5 34H388V178.5Z" fill="#fae5d5"/>
+          <rect x="31" y="34" width="357" height="255" fill="url(#grid)"/>
+          <path d="M31 204H388M116 34V289" fill="none" stroke="#7189a4" stroke-width="1.25"/>
+          <path d="M243.5 34L388 178.5" fill="none" stroke="#ac4520" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <g font-size="13" text-anchor="middle" fill="#4d6074">
+            <text x="31" y="306">−5</text><text x="116" y="306">0</text><text x="201" y="306">5</text><text x="286" y="306">10</text><text x="371" y="306">15</text>
+            <text x="15" y="39">10</text><text x="15" y="124">5</text><text x="15" y="209">0</text><text x="15" y="294">−5</text>
+            <text x="118" y="22" font-family="Georgia,serif" font-style="italic" font-size="16">y</text>
+            <text x="399" y="208" font-family="Georgia,serif" font-style="italic" font-size="16">x</text>
+          </g>
+          <g font-size="14" font-weight="700">
+            <text x="136" y="22" fill="#275f9e">Trusted cone</text>
+            <text x="388" y="22" text-anchor="end" fill="#973c19">High mass</text>
+          </g>
+          <circle cx="116" cy="204" r="85" fill="none" stroke="#66829f" stroke-width="1.35" stroke-dasharray="4 5"/>
+          <path id="residual" fill="none" stroke="#ad4925" stroke-width="2" stroke-dasharray="5 4"/>
+          <path id="moving" fill="none" stroke-width="3.25" stroke-linecap="round"/>
+          <path d="M116 204L184 153" fill="none" stroke="#1759a4" stroke-width="3" marker-end="url(#reference)"/>
+          <circle cx="116" cy="204" r="3.4" fill="#1e3554"/>
+          <circle id="foot" r="4.5" fill="white" stroke="#a03f1e" stroke-width="2"/>
+          <g class="point-label" font-size="16" font-weight="700">
+            <text id="fixed-label" x="190" y="144" fill="#104d93">A</text>
+            <text id="drag-label">B</text>
+          </g>
+          <circle id="halo" r="15" fill-opacity=".17"/>
+          <circle id="dot" r="7.6" stroke="white" stroke-width="2.5"/>
+        </svg>
+        <p class="hint" id="drag-hint">Drag B or tap the grid. The dashed circle marks length 5.</p>
+      </div>
+      <div class="readout">
+        <div class="between vector-values"><strong>A = (4, 3)</strong><strong id="coords">B = (4, −3)</strong></div>
+        <div class="sliders">
+          <label><i>x</i><input type="range" id="x" min="-5" max="16" step="0.5" value="4" aria-label="B horizontal coordinate"></label>
+          <label><i>y</i><input type="range" id="y" min="-5" max="10" step="0.5" value="-3" aria-label="B vertical coordinate"></label>
+        </div>
+        <div class="metric"><div class="between"><span>Coefficient mass</span><strong id="mass">4</strong></div>
+          <div class="track"><div id="mass-bar"></div><i></i></div>
+          <div class="between scale"><span>0</span><span>Cutoff 17.5</span><span>26</span></div>
+        </div>
+        <div class="metric"><div class="between"><span>Cone score</span><strong id="score">0.36</strong></div>
+          <div class="track"><div id="score-bar"></div></div>
+          <div class="between scale"><span>0 · inside</span><span>1</span></div>
+        </div>
+        <div id="outcome" aria-live="polite" aria-atomic="true">
+          <strong id="verdict">A stays. B is rejected by direction.</strong>
+          <p id="why">B projects to (4, 0). The squared distance is 9 and the squared length is 25.</p>
+        </div>
+      </div>
+    </div>
+    <p class="small concept">The axes are trusted class directions. In this example, mass is the sum of the positive coordinates. The cone score is squared distance to the blue region (including the high-mass corner) divided by squared length.</p>
+    <noscript>JavaScript enables the controls. The default update projects to (4, 0) and has a cone score of 9/25. The other updates and calculations are in the Python example.</noscript>
+    <details id="round">
+      <summary>Inspect all five clients and the aggregate</summary>
+      <p>The first two coordinates determine the screen. The server retains each surviving client’s full three-dimensional update. A and B are clients 0 and 1 in the <a href="https://github.com/tiantongsun-hub/fuse-qffl/blob/main/demo.py">Python example</a>.</p>
+      <table class="round-table">
+        <thead><tr><th scope="col">Client</th><th scope="col">Update</th><th scope="col">Mass</th><th scope="col">Score</th><th scope="col">Decision</th></tr></thead>
+        <tbody id="clients"></tbody>
+      </table>
+      <p id="aggregate"></p>
+      <p class="small">The trusted directions are the coordinate axes. All class losses equal 1 and <i>q</i> = 1. The server drops two clients, even when scores tie. Client 2 always exceeds the mass cutoff of 2.5 × the median mass of 7. For equal scores this illustration breaks ties by client index. The PyTorch ordering can vary.</p>
+    </details>
+  </section>
+
+  <section id="geometry">
+    <h2>From a simplex to a cone</h2>
+    <p>Suppose clients differ in their label proportions, but share a distribution within each class. Write <i>g</i><sub>c</sub> for the population update of class <i>c</i>. At a fixed model, a client with proportions <i>p</i><sub>c</sub> has a population update that is a weighted average of class updates.</p>
+    <p class="equation"><span>Δ = ∑<sub>c</sub> <i>p</i><sub>c</sub> <i>g</i><sub>c</sub>,</span> &nbsp; <span><i>p</i><sub>c</sub> ≥ 0,</span> &nbsp; <span>∑<sub>c</sub> <i>p</i><sub>c</sub> = 1.</span></p>
+    <p>The proportions lie on a simplex. In <i>q</i>-fair learning, the client multiplies its update by a power of its loss <i>F</i>. This rescales every coefficient by the same amount.</p>
+    <p class="equation"><span><i>u</i> = <i>F</i><sup>q</sup> Δ = ∑<sub>c</sub> <i>a</i><sub>c</sub> <i>g</i><sub>c</sub>,</span> &nbsp; <span><i>a</i><sub>c</sub> = <i>F</i><sup>q</sup> <i>p</i><sub>c</sub>,</span> &nbsp; <span>∑<sub>c</sub> <i>a</i><sub>c</sub> = <i>F</i><sup>q</sup>.</span></p>
+    <p>The coefficients stay nonnegative, so the update lies in the cone generated by the class updates. Its coefficient sum can now vary. In the example, tripling (4, 3) gives (12, 9). The cone score stays zero, while the coefficient mass grows from 7 to 21.</p>
+    <p class="small">This identity describes population quantities. With finite trusted data, the server estimates coefficients by nonnegative least squares. Dependent directions may admit multiple fits. A small residual alone cannot establish that a client is honest.</p>
+  </section>
+
   <section class="group" id="results">
     <h2>Under which conditions does FUSE help?</h2>
-    <p>On CIFAR-10, FUSE improved mean worst-attack global accuracy by 30.07 percentage points over FLTrust. The trade-off depends on the setting. On clean MNIST, FLTrust reached 94.96% and FUSE reached 93.83%.</p>
+    <p>Compare the eight methods in Table 1. Try <a href="fuse.html?dataset=1&amp;metric=0#results" id="clean-mnist">clean MNIST</a> to see a setting where FLTrust scores higher, or return to <a id="worst-cifar" href="fuse.html?dataset=0&amp;metric=8#results">CIFAR-10 under attack</a>.</p>
     <div class="filters">
       <label>Dataset and model<select id="data"><option value="0">CIFAR-10 / ResNet-18</option><option value="1">MNIST / MLP</option><option value="2">EMNIST-Balanced / CNN</option><option value="3">AGNews / GRU</option></select></label>
       <label>Evaluation<select id="measure"><option value="8">Worst attack · global</option><option value="9">Worst attack · worst 10% of clients</option><option value="0">Clean</option><option value="1">Sign</option><option value="2">IPM</option><option value="3">Gaussian</option><option value="4">ALIE</option><option value="5">Min-Max</option><option value="6">Min-Sum</option><option value="7">Magnitude</option></select></label>
+      <label>Compare FUSE with<select id="against"><option value="0">q-FFL</option><option value="1">H-nobs</option><option value="2">Trimmed Mean</option><option value="3">Krum</option><option selected value="4">FLTrust</option><option value="5">BOBA (cls.)</option><option value="6">FedAA</option></select></label>
     </div>
+    <p id="comparison" aria-live="polite">FUSE scores 30.07 percentage points higher than FLTrust. Both results use all five seeds.</p>
     <table>
       <caption id="caption" aria-live="polite">CIFAR-10 / ResNet-18 · Worst attack · global</caption>
       <thead><tr><th scope="col">Method</th><th scope="col" aria-label="Bar from zero to 100 percent">0–100%</th><th scope="col">Accuracy</th><th scope="col">Seeds</th></tr></thead>
@@ -53,29 +151,47 @@
       <li><strong>Screen by direction.</strong> Divide the squared distance to the cone by the squared length of the screened vector, with a small numerical floor. Spend the remaining budget on the largest scores.</li>
       <li><strong>Aggregate.</strong> Use the normalized coefficients and trusted losses to estimate each retained client’s loss. Use those estimates to normalize the sum of the original full updates.</li>
     </ol>
-    <p>In the <a href="index.html#demo">two-dimensional example</a>, (4, 3) and (4, −3) both have length 5. The second point projects to (4, 0), leaving a residual of length 3. Its cone score is 9/25. The first point has a score of zero.</p>
-    <p class="small">The public implementation covers the server step. The <a href="https://github.com/tiantongsun-hub/fuse-qffl/blob/main/demo.py">five-client CPU example</a> and <a href="https://github.com/tiantongsun-hub/fuse-qffl/blob/main/test_fuse.py">tests</a> check the arithmetic independently of training. The table above reports the paper’s experiments.</p>
+    <p class="small">The public implementation covers the server step. The <a href="https://github.com/tiantongsun-hub/fuse-qffl/blob/main/demo.py">five-client CPU example</a> and <a href="https://github.com/tiantongsun-hub/fuse-qffl/blob/main/test_fuse.py">tests</a> check the arithmetic independently of training. The benchmark table reports the paper’s experiments.</p>
   </section>
   <section class="group" id="next">
     <div class="meta">Proposed experiment</div>
     <h2>What if the trusted data miss a client population?</h2>
     <p>A useful contribution can point outside the cone if the trusted examples poorly represent its source. I want to measure how much of the apparent robustness survives this mismatch.</p>
     <ol>
-      <li><strong>Vary one factor.</strong> Hold client updates, class counts, seeds and attack budgets fixed. Gradually replace trusted examples of one subgroup with same-class examples from another subgroup.</li>
-      <li><strong>Measure who is excluded.</strong> Track rejection rates for honest high-loss clients in each subgroup, alongside attack detection and worst-10% client accuracy in paired training runs.</li>
+      <li><strong>Replay one round.</strong> Keep the submitted updates and rejection budget fixed. Gradually replace trusted examples of one subgroup with same-class examples from another. Compare the rejection rates of honest high-loss clients in each subgroup.</li>
+      <li><strong>Repeat training in pairs.</strong> Match seeds, client sampling schedules and attack budgets across the two conditions. Let the model and client updates evolve separately. Track attack detection and accuracy for the lowest-performing 10% of clients.</li>
       <li><strong>Test the explanation.</strong> If the gap grows, restore the missing subgroup while keeping the trusted set size fixed. A persistent gap would weaken the case that representation mismatch alone caused it.</li>
     </ol>
   </section>
 </main>
 <footer><a href="index.html">← Back to Tiantong Sun</a><a href="mailto:tsun20@gmu.edu">tsun20@gmu.edu</a><a href="#top">Back to top ↑</a></footer>
+<script src="fuse-demo.js?v=academic1"></script>
 <script>
 const rows=[[[76.96,5],[76.47,5],null,[13.81,3],[63.43,5],[14.76,4],[14.05,5],[43.45,4],null,null],[[76.96,5],[12.19,3],[57.13,5],[79.28,5],[35.65,5],[42.86,5],[20.15,5],[76.96,5],[12.19,3],[0.35,3]],[[70.56,5],[59.66,5],[44.84,5],[79.45,5],[39.27,5],[13.37,5],[14.06,5],[74.35,5],[13.18,5],[1.28,5]],[[63.66,5],[44.69,5],[62.78,5],[60.21,5],[22.24,5],[61.58,5],[45.62,5],[63.56,5],[21.67,5],[9.78,5]],[[81.31,5],[81.29,5],[81.31,5],[81.25,5],[55.13,5],[48.84,5],[43.81,5],[79.44,5],[43.81,5],[30.53,5]],[[81.93,5],[72.68,5],[10.93,5],[81.58,5],[72,5],[17.31,5],[17.83,5],[73.64,5],[10.93,5],[0.66,5]],[[75.07,5],[45.32,5],[74.07,4],[72.6,5],[61.44,5],[22.54,5],[43.07,5],[66.07,5],[22.15,4],[10.27,4]],[[82.25,5],[79.29,5],[80.59,5],[82.3,5],[77.74,5],[82.17,5],[82.19,5],[81.12,5],[73.88,5],[63.58,5]],[[94.9,5],[93.24,5],null,[62.99,3],[94.29,5],[48.54,3],[56.03,3],[68.76,3],null,null],[[94.9,5],[14.82,3],[91.09,5],[94.9,5],[93.45,5],[94.8,5],[65.54,3],[94.9,5],[14.82,3],[1.91,3]],[[94.9,5],[85.77,5],[87.3,4],[94.84,5],[65.65,3],[48.61,3],[48.74,3],[95.33,5],[48.24,3],[37.25,3]],[[93.99,5],[90.45,5],[93.42,5],[93.99,5],[63.99,3],[94,5],[93.76,5],[93.99,5],[63.99,3],[56.14,3]],[[94.96,5],[93.3,5],[93.34,5],[94.98,5],[93.1,5],[89.97,5],[91.77,5],[95.07,5],[88.52,5],[79.64,5]],[[96.41,5],[94.45,5],[11.23,5],[96.41,5],[95.7,5],[80.55,5],[82.26,5],[96.6,5],[11.23,5],[0.16,5]],[[96.42,5],[51.53,5],[85.86,5],[96.29,5],[96.3,5],[74.04,5],[60.57,5],[96.22,5],[43,5],[31.26,5]],[[93.83,5],[93.15,5],[92.42,5],[93.83,5],[93.81,5],[93.84,5],[93.84,5],[93.83,5],[92.42,5],[87.07,5]],[[63.79,5],[74.93,5],null,[2.13,1],[53.66,3],[44.08,3],[27.01,3],[65.81,5],null,null],[[63.79,5],[28.7,2],[78.66,5],[63.79,5],[78.55,3],[52.75,3],[50.65,3],[63.79,5],[28.7,2],[21.64,2]],[[80.3,5],[63.17,5],[54.93,4],[63.28,5],[66.82,4],[25.45,3],[34.35,3],[64.13,5],[37.11,2],[26.83,2]],[[78.49,5],[7.35,2],[78.64,5],[78.49,5],[71.34,3],[47.92,3],[4.12,3],[78.49,5],[5.12,2],[0.97,2]],[[71.34,5],[71.02,5],[71.46,5],[72.17,5],[75.48,5],[63.45,5],[63.88,5],[68.45,5],[61.21,5],[50.22,5]],[[80.34,5],[73.19,5],null,[80.45,5],[78.91,5],[72.64,5],[75.6,5],[79.59,5],null,null],[[78.15,5],[47.32,4],[71.7,2],[78.26,5],[71.43,5],[75.34,5],[60.2,5],[78.39,5],[30.43,2],[23.53,2]],[[79.12,5],[79.51,5],[79.41,5],[79.67,5],[79.61,5],[78.89,5],[79.11,5],[79.12,5],[78.31,5],[70,5]],[[81.52,5],[64,5],null,[27.06,4],[73.23,5],[40.49,5],[45.4,4],[76.35,5],null,null],[[81.52,5],[26.69,3],[81.62,5],[81.52,5],[77.53,5],[72.91,5],[73.71,5],[81.52,5],[26.69,3],[0.56,3]],[[81.57,5],[36.61,5],[35.88,5],[79.67,5],[74.76,5],[38.63,5],[39.37,5],[79.89,5],[30.85,5],[5.71,5]],[[72.69,5],[77.17,5],[76.62,5],[72.69,5],[72.18,5],[77.42,5],[74.77,5],[72.69,5],[64.43,5],[48.2,5]],[[83.92,5],[83.92,5],[83.92,5],[83.98,5],[77.19,5],[66.82,5],[64.26,5],[83.03,5],[64.26,5],[45.46,5]],[[83.82,5],[60.57,5],[27.65,5],[83.82,5],[80.82,5],[56.44,5],[59.43,5],[83.53,5],[27.65,5],[1.65,5]],[[78.36,5],[38.32,5],[57.68,2],[77.83,5],[75.29,5],[41.18,5],[40.34,5],[79.67,5],[31.29,2],[4.44,2]],[[82.29,5],[80.46,4],[81.12,5],[82.17,5],[78.62,5],[81.44,5],[81.36,5],[82.29,5],[77.84,4],[63.75,4]]];
 const byId=id=>document.getElementById(id);
-const dataset=byId('data'), measure=byId('measure');
+const dataset=byId('data'), measure=byId('measure'), against=byId('against');
+const query=new URLSearchParams(location.search);
+for(const [param,field] of [['dataset',dataset],['metric',measure],['compare',against]]) {
+  const v=query.get(param);
+  if([...field.options].some(o=>o.value===v)) field.value=v;
+}
 function show(){
   const d=+dataset.value, k=+measure.value;
+  const i=+against.value, name=against.selectedOptions[0].text;
+  const ours=rows[8*d+7][k], baseline=rows[8*d+i][k];
+  const pair=byId('comparison');
+  if(!ours || !baseline) {
+    pair.textContent='No complete result for '+(!ours?'FUSE':name)+' in this setting. A missing entry has no numeric value.';
+  } else if(ours[1]!==5 || baseline[1]!==5) {
+    pair.textContent='Incomplete comparison. FUSE has '+ours[1]+'/5 seeds and '+name+' has '+baseline[1]+'/5. The table does not identify which seeds overlap.';
+  } else {
+    const diff=Math.round(ours[0]*100)-Math.round(baseline[0]*100);
+    pair.textContent=diff===0?'FUSE and '+name+' have the same reported mean across five seeds.':
+      'FUSE scores '+(Math.abs(diff)/100).toFixed(2)+' percentage points '+(diff>0?'higher':'lower')+' than '+name+'. Both results use all five seeds.';
+  }
   byId('caption').textContent=dataset.selectedOptions[0].text+' · '+measure.selectedOptions[0].text;
   Array.from(byId('scores').rows).forEach((tr,i)=>{
+    tr.classList.toggle('compared',i===+against.value);
     const v=rows[8*d+i][k];
     tr.querySelector('i').style.width=(v?v[0]:0)+'%';
     tr.cells[2].textContent=v?v[0].toFixed(2)+'%':'—';
@@ -86,8 +202,19 @@ function show(){
     (k===8?'Global test accuracy. ':'Mean accuracy of the lowest-performing 10% of clients. ')+
     'For each seed, take the minimum across seven attacks. Average those minima over seeds that completed all seven.';
 }
-dataset.addEventListener('change',show);
-measure.addEventListener('change',show);
+function setBenchmark() {
+  show();
+  if(location.protocol!=='file:') history.replaceState(null,'','?dataset='+dataset.value+'&metric='+measure.value+'&compare='+against.value+'#results');
+}
+for(const field of [dataset,measure,against]) field.addEventListener('change',setBenchmark);
+for(const [id,d,k] of [['clean-mnist',1,0],['worst-cifar',0,8]]) {
+  byId(id).addEventListener('click',event=>{
+    if(event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    dataset.value=d; measure.value=k; against.value='4';
+    setBenchmark();
+  });
+}
 show();
 </script>
 </body>

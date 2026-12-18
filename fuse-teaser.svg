@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 132" width="210" height="132">
+  <title>A two-class mixture and its scaled update</title>
+  <defs>
+    <linearGradient id="w"><stop stop-color="#c6dcf7"/><stop offset="1" stop-color="#edf5ff"/></linearGradient>
+    <marker id="a" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#00695b"/></marker>
+  </defs>
+  <path d="M17 115L57 7H199V87Z" fill="url(#w)"/>
+  <path d="M57 7L17 115L199 87" stroke="#356ab0" stroke-width="1.5" fill="none"/>
+  <path d="M42 47.5L114.5 100" fill="none" stroke="#365d95" stroke-width="1.65" stroke-dasharray="4 3"/>
+  <path d="M17 115L158 20" fill="none" stroke="#00695b" stroke-width="2.4" marker-end="url(#a)"/>
+  <g fill="#204a87"><circle cx="17" cy="115" r="2.6"/><circle cx="42" cy="47.5" r="3"/><circle cx="114.5" cy="100" r="3"/></g>
+  <circle cx="78.25" cy="73.75" r="3.8" fill="white" stroke="#00695b" stroke-width="2"/>
+  <g font-family="Georgia,serif" font-size="17" font-style="italic" fill="#19385e">
+    <text x="2" y="128" font-style="normal" font-size="14">0</text>
+    <text x="20" y="49">g₂</text><text x="110" y="119">g₁</text>
+    <text x="60" y="69" fill="#00594d">Δ</text><text x="163" y="26" fill="#00594d">F<tspan dy="-6" font-size="12">q</tspan><tspan dy="6">Δ</tspan></text>
+    <text x="148" y="76" font-size="15" fill="#3c6597">cone</text>
+  </g>
+</svg>

@@ -6,154 +6,135 @@
 <title>Tiantong Sun · George Mason University</title>
 <meta name="description" content="Tiantong Sun studies trustworthy federated learning, privacy and LLM evaluation. Explore FUSE code and benchmarks, FedPix and an interactive MATH500 analysis.">
 <link rel="canonical" href="https://tiantongsun-hub.github.io/">
-<meta property="og:title" content="Tiantong Sun · Research">
+<meta property="og:title" content="Tiantong Sun · George Mason University">
 <meta property="og:description" content="Fairness and robustness in federated learning, selective sharing and LLM evaluation.">
 <meta property="og:image" content="https://tiantongsun-hub.github.io/fuse-figure.png">
-<link rel="stylesheet" href="research.css">
+<link rel="preload" href="Lato-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="research.css?v=academic1">
+<script>
+  // Preserve links to the example from the previous homepage.
+  if (location.hash === '#demo') location.replace('fuse.html#demo');
+</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header>
+<header class="identity">
   <h1>Tiantong Sun</h1>
-  <nav aria-label="Main">
-    <a href="#research">Research</a><a href="#notes">Notes</a><a href="#education">Background</a>
-    <a href="RESUME-STT.pdf?v=fed8d87fb862">CV ↗</a>
+  <nav class="links" aria-label="Contact and profiles">
+    <a href="mailto:tsun20@gmu.edu">tsun20@gmu.edu</a>
+    <a id="cv" href="RESUME-STT.pdf?v=fed8d87fb862">CV</a>
+    <a href="https://github.com/tiantongsun-hub">GitHub</a>
+    <a href="https://dblp.org/pid/450/3424.html">DBLP</a>
   </nav>
 </header>
 <main id="main">
-  <div class="intro">
-    <div class="bio">
-      <p>I’m an M.S. student in Computer Science at George Mason University. I also work with Wei Chen, Xiaojin Zhang and Qiang Yang as a research intern at Huazhong University of Science and Technology (HUST).</p>
-      <p class="lead">When a client sends an unusually large update, is it attacking the model or struggling to learn?</p>
-      <p>I study how learning systems can use information from people whose data differ. In <a href="#fuse">FUSE</a>, I ask which updates to trust. In <a href="#fedpix">FedPix</a>, I ask what clients need to share in the first place.</p>
-      <p class="call">I’m applying for Ph.D. positions starting in Fall 2027.</p>
-      <div class="links"><a href="mailto:tsun20@gmu.edu">tsun20@gmu.edu</a><a href="RESUME-STT.pdf?v=fed8d87fb862">CV (PDF)</a><a href="https://github.com/tiantongsun-hub">GitHub</a></div>
-    </div>
-    <figure class="example" id="demo">
-      <div class="between"><span class="kicker">FUSE &nbsp; / &nbsp; Interactive example</span><button id="reset" type="button">Reset</button></div>
-      <svg viewBox="0 0 390 234" role="img" aria-labelledby="plot-title plot-desc">
-        <title id="plot-title">Two client updates with the same length</title>
-        <desc id="plot-desc">The trusted cone is the positive quadrant. A is inside. B is three units below the cone.</desc>
-        <defs>
-          <pattern id="grid" width="19" height="19" x="4" y="3" patternUnits="userSpaceOnUse"><path d="M19 0H0V19" fill="none" stroke="#becbc4" stroke-width=".65"/></pattern>
-          <marker id="green" orient="auto" markerWidth="5" markerHeight="5" refX="4" refY="2.5"><path d="M0 0L5 2.5L0 5Z" fill="#006957"/></marker>
-          <marker id="red" orient="auto" markerWidth="5" markerHeight="5" refX="4" refY="2.5"><path d="M0 0L5 2.5L0 5Z" fill="#a6421d"/></marker>
-        </defs>
-        <path d="M118 117V3H232V117Z" fill="#dceee5"/>
-        <rect x="4" y="3" width="228" height="228" fill="url(#grid)"/>
-        <path d="M4 117H232 M118 3V231" stroke="#8b9f98" stroke-width="1.1"/>
-        <circle cx="118" cy="117" r="95" stroke="#809693" stroke-width="1.25" fill="none" stroke-dasharray="4 4"/>
-        <path d="M118 117L194 60" stroke="#006957" stroke-width="2.7" marker-end="url(#green)"/>
-        <path id="distance" d="M194 117V174" fill="none" stroke="#a6421d" stroke-width="1.8" stroke-dasharray="3.5 3"/>
-        <path id="vector" d="M118 117L194 174" stroke="#a6421d" stroke-width="2.7" marker-end="url(#red)"/>
-        <circle cx="118" cy="117" r="3.5" fill="#162e34"/>
-        <g font-size="15" font-family="Georgia,serif" font-style="italic"><text x="100" y="134" fill="#52666b">0</text><text x="126" y="19" fill="#006957">trusted cone</text></g>
-        <g font-family="Segoe UI,Arial,sans-serif" font-size="15">
-          <text x="256" y="48" fill="#006957" font-weight="600">A  (4, 3)</text>
-          <text x="256" y="69" fill="#52666b">Score  0.00</text>
-          <text x="256" y="115" fill="#162e34" font-family="Georgia,serif" font-size="19">Both lengths</text>
-          <text x="256" y="136" fill="#162e34" font-family="Georgia,serif" font-size="19">stay at 5.</text>
-          <text x="256" y="181" fill="#a6421d" id="coordinates" font-weight="600">B  (4, −3)</text>
-          <text x="256" y="202" fill="#52666b" id="metric">Score  0.36</text>
-        </g>
-      </svg>
-      <label for="height">Move B’s vertical coordinate</label>
-      <input type="range" min="-5" max="5" step="0.1" value="-3" id="height">
-      <figcaption aria-live="polite" id="explanation">B lies 3 units outside the cone. Its squared distance divided by squared length is 9/25 = <strong id="score">0.36</strong>.</figcaption>
-      <div class="links"><a href="fuse.html">How FUSE works</a><a href="https://github.com/tiantongsun-hub/fuse-qffl/blob/main/demo.py">Python example ↗</a></div>
-    </figure>
+  <div class="bio">
+    <p>I’m a master’s student in <a href="https://cs.gmu.edu/">Computer Science at George Mason University</a> and a research intern at <a href="https://www.hust.edu.cn/">Huazhong University of Science and Technology</a> (HUST), where I work with <a href="https://dblp.org/pid/181/2832-88.html">Wei Chen</a>, <a href="https://xiaojin319.github.io/">Xiaojin Zhang</a> and <a href="https://www.cse.ust.hk/~qyang/">Qiang Yang</a>. I received my B.S. in Mathematics and Applied Mathematics from HUST.</p>
+    <p>I study <strong>trustworthy federated learning</strong>. My work asks which updates a server can trust (<a href="#fuse">FUSE</a>) and how much visual information clients need to share (<a href="#fedpix">FedPix</a>). I also study reasoning model evaluation after <a href="math500.html">post-training</a>.</p>
+    <p>I’m applying for Ph.D. positions starting in Fall 2027.</p>
   </div>
 
-  <section id="research" class="group">
-    <h2>Selected research</h2>
+  <section id="research">
+    <div class="section-head"><h2>Selected papers</h2><span>* Equal contribution</span></div>
     <article class="paper" id="fuse">
-      <figure><a href="fuse-figure.png"><img src="fuse-figure.png" alt="Trusted class directions, scale screening and cone distance in FUSE." width="1392" height="840"></a><figcaption>FUSE · <a href="fuse-figure.png">Enlarge figure</a></figcaption></figure>
+      <a class="teaser" href="fuse.html#geometry" aria-label="See why the class mixture in FUSE lies in a cone">
+        <img src="fuse-teaser.svg" width="210" height="132" alt="The fairness weight scales a mixture of two class updates along a ray in the cone.">
+      </a>
       <div>
-        <div class="meta">First author &nbsp;·&nbsp; Preprint, 2026</div>
         <h3><a href="fuse.html">FUSE: Fairness-aware Update Screening against Byzantine Exploitation in <i>q</i>-Fair Federated Learning</a></h3>
-        <p class="byline"><strong>Tiantong Sun</strong>, Jinlin Liu, Xingru Wei, Zequan Fang, Wei Chen, Qiang Yang, Xiaojin Zhang</p>
-        <p>Fairness can amplify an honest client’s update. I developed a way to check its scale and direction against trusted class updates. On CIFAR-10, FUSE reached <strong>73.88%</strong> mean worst-attack accuracy across five seeds, compared with 43.81% for FLTrust.</p>
-        <p class="role">I formulated the problem, proposed FUSE, developed the proofs and ran the experiments.</p>
-        <div class="links"><a href="https://arxiv.org/abs/2610.20264">arXiv</a><a href="https://arxiv.org/pdf/2610.20264">PDF</a><a href="https://github.com/tiantongsun-hub/fuse-qffl">Code</a><a href="fuse.html#results">Benchmarks</a><a href="FUSE-Tiantong-Sun.pdf">One-page summary</a><a href="fuse.bib" download>BibTeX</a></div>
+        <p class="authors"><strong>Tiantong Sun</strong>, Jinlin Liu, Xingru Wei, Zequan Fang, Wei Chen, Qiang Yang, Xiaojin Zhang</p>
+        <p class="venue"><i>Preprint</i>, 2026 &nbsp;·&nbsp; <a href="https://arxiv.org/abs/2610.20264">arXiv:2610.20264</a></p>
+        <div class="links">
+          <a href="https://arxiv.org/pdf/2610.20264">Paper</a>
+          <a href="https://github.com/tiantongsun-hub/fuse-qffl">Code</a>
+          <a id="demo" href="fuse.html#demo">Demo</a>
+          <a href="fuse.html#results">Benchmarks</a>
+          <a href="FUSE-Tiantong-Sun.pdf">One-page summary</a>
+          <a href="fuse.bib" download>BibTeX</a>
+        </div>
+        <p class="takeaway">I designed FUSE, developed the proofs and ran the experiments. On CIFAR-10, <a href="fuse.html#results">mean worst-attack accuracy</a> across five seeds was 73.88% for FUSE and 43.81% for FLTrust.</p>
       </div>
     </article>
+
     <article class="paper" id="fedpix">
-      <figure><a href="fedpix-figure.png"><img class="portrait" src="fedpix-figure.png" width="720" height="628" loading="lazy" alt="FedPix workflow for learning which visual information to preserve."></a><figcaption>FedPix · <a href="fedpix-figure.png">Enlarge figure</a></figcaption></figure>
+      <a class="teaser" href="fedpix-figure.png" aria-label="Enlarge the FedPix method figure">
+        <svg viewBox="0 0 210 132" role="img" aria-labelledby="fedpix-t">
+          <title id="fedpix-t">Three original images and the compressed images shared by their clients, from the FedPix paper</title>
+          <defs><image id="source" href="fedpix-figure.png" width="720" height="628"/></defs>
+          <g font-family="Georgia, serif" font-size="14" font-style="italic" fill="#283547">
+            <text x="1" y="41">Input</text>
+            <text x="1" y="103">Shared</text>
+          </g>
+          <svg x="52" y="13" width="48" height="48" viewBox="26 457 124 123" preserveAspectRatio="none"><use href="#source"/></svg>
+          <svg x="106" y="13" width="48" height="48" viewBox="181 457 123 123" preserveAspectRatio="none"><use href="#source"/></svg>
+          <svg x="160" y="13" width="48" height="48" viewBox="453 457 123 123" preserveAspectRatio="none"><use href="#source"/></svg>
+          <svg x="52" y="75" width="48" height="48" viewBox="63 338 50 50"><use href="#source"/></svg>
+          <svg x="106" y="75" width="48" height="48" viewBox="217 338 50 50"><use href="#source"/></svg>
+          <svg x="160" y="75" width="48" height="48" viewBox="490 338 50 50"><use href="#source"/></svg>
+        </svg>
+      </a>
       <div>
-        <div class="meta">Equal contribution &nbsp;·&nbsp; Preprint, 2026</div>
         <h3><a href="https://arxiv.org/abs/2610.21194">FedPix: Learning What to Share with Less Leakage in Federated Intelligence</a></h3>
-        <p class="byline">Jingwei Zhao*, <strong>Tiantong Sun*</strong>, Yuanyuan Song, Jinhuan Guo, Zishuo Wei, Shengyu Huang, Ziyuan Ren, Wei Chen, Xiaojin Zhang &nbsp; <span>* Equal contribution</span></p>
-        <p>Can an image retain enough information for classification while revealing less about the original? FedPix learns a compact image that clients can inspect. We measure how well an attacker can reconstruct the input under the evaluated attacks. Formal privacy guarantees remain open.</p>
-        <p class="role">I helped formulate the problem, proposed the core algorithm and developed the proofs.</p>
-        <div class="links"><a href="https://arxiv.org/abs/2610.21194">arXiv</a><a href="https://arxiv.org/pdf/2610.21194">PDF</a><a href="fedpix.bib" download>BibTeX</a></div>
+        <p class="authors">Jingwei Zhao*, <strong>Tiantong Sun*</strong>, Yuanyuan Song, Jinhuan Guo, Zishuo Wei, Shengyu Huang, Ziyuan Ren, Wei Chen, Xiaojin Zhang</p>
+        <p class="venue"><i>Preprint</i>, 2026 &nbsp;·&nbsp; <a href="https://arxiv.org/abs/2610.21194">arXiv:2610.21194</a></p>
+        <div class="links">
+          <a href="https://arxiv.org/pdf/2610.21194">Paper</a>
+          <a href="fedpix-figure.png">Method figure</a>
+          <a href="fedpix.bib" download>BibTeX</a>
+        </div>
+        <p class="takeaway">I proposed the compression algorithm and developed the proofs. We measured classification accuracy and how well an attacker could reconstruct the original images.</p>
       </div>
+    </article>
+  </section>
+  <section id="notes">
+    <h2>Research notes</h2>
+    <article class="note">
+      <h3><a href="math500.html">Does answer order matter?</a> <span>LLM post-training</span></h3>
+      <p>Two MATH500 problems have the same integer solutions. The stored labels credit opposite orders. Rescoring 56 of 32,000 responses shifts the GRPO minus Base coverage gap from +0.08 to −0.08 percentage points at temperature 0.25 with eight draws. <a href="math500.html?item=25&amp;t=0.25&amp;rule=either&amp;k=8#coverage">Inspect this comparison</a></p>
+    </article>
+    <article class="note">
+      <h3><a href="fuse.html#geometry">From a simplex to a cone</a> <span>Federated learning</span></h3>
+      <p>How does a fairness weight change the geometry of an update? A short derivation and a <a href="fuse.html#demo">two-dimensional example</a> explain why the server needs two checks.</p>
     </article>
   </section>
 
-  <section id="notes" class="group">
-    <h2>Research notes &amp; open questions</h2>
-    <div class="split">
-      <article>
-        <div class="kicker">LLM post-training &nbsp; / &nbsp; Evaluation</div>
-        <h3><a href="math500.html">Does answer order matter?</a></h3>
-        <p>On two MATH500 problems, the recorded grader labels disagree on the order of the same two roots. Accepting both orders changes 56 labels in a pool of 32,000 responses. Explore how grading and the number of draws affect a base model and its GRPO counterpart.</p>
-        <div class="links"><a href="math500.html">Try the scoring check →</a></div>
-      </article>
-      <article id="agents">
-        <div class="kicker">Personalized agents &nbsp; / &nbsp; Proposal</div>
-        <h3>When should one agent reuse another’s experience?</h3>
-        <p>My next question is whether a shared strategy helps the particular user who receives it. I would compare local memory, unconditional sharing and selective sharing on the same tasks, holding the token budget fixed and tracking which users lose accuracy.</p>
-        <div class="links"><a href="fuse.html#next">A related test for FUSE →</a></div>
-      </article>
-    </div>
-    <div id="shortcut-learning" class="rq">
+  <section id="other">
+    <h2>Other research</h2>
+    <article class="note" id="shortcut-learning">
       <h3>From Unlearnable Outcomes to Decodable Shortcut Codes</h3>
-      <p class="role">Work in progress · Second author. I helped refine the bilevel formulation and algorithm for studying how models use shortcuts in protected images. <a href="shortcut-learning-figure.png">Method figure</a></p>
-    </div>
+      <p>Jinlin Liu, <strong>Tiantong Sun</strong>, Wei Chen, Xiaojin Zhang</p>
+      <p>I helped refine the bilevel formulation and algorithm for studying the shortcuts that models learn from protected images. <a href="shortcut-learning-figure.png">Method figure</a></p>
+    </article>
+    <article class="note" id="agents">
+      <h3>When should one agent reuse another’s experience? <span>Research proposal</span></h3>
+      <p>A strategy that helps the average user may hurt the person who receives it. I want to compare local memory, unconditional sharing and selective sharing on the same tasks, holding the token budget fixed and tracking which users lose accuracy.</p>
+    </article>
   </section>
-  <section class="group" id="education">
-    <h2>Education &amp; experience</h2>
-    <div class="misc">
-      <div class="date">2025–2027 (expected)</div><p><strong>George Mason University</strong> · M.S. in Computer Science</p>
-      <div class="date">2021–2025</div><p><strong>Huazhong University of Science and Technology</strong> · B.S. in Mathematics and Applied Mathematics, Qiangji Program. Ranked first, GPA 4.40/5.00. <a href="transcript-hust.pdf">Interim transcript (March 2025)</a></p>
-      <div class="date" id="experience">Sep 2024–present</div><p><strong>HUST, Xiaojin Zhang’s lab</strong> · Research intern in trustworthy and federated learning.</p>
-      <div class="date">Jun–Sep 2023</div><p><strong>Peking University</strong> · AI-for-Math Summer Program. I worked on <a href="https://github.com/jjdishere/neukirch">formalizing the first two chapters</a> of Neukirch’s <i>Algebraic Number Theory</i> in Lean.</p>
-      <div class="date">Jun–Nov 2023</div><p><strong>Answer.AI</strong> · Research intern. I implemented and evaluated algorithms for mathematical problem solving.</p>
-    </div>
+  <section id="education">
+    <h2>Education</h2>
+    <dl>
+      <dt>2025–2027 (expected)</dt><dd><strong>George Mason University</strong><br>M.S. in Computer Science</dd>
+      <dt>2021–2025</dt><dd><strong>Huazhong University of Science and Technology</strong><br>B.S. in Mathematics and Applied Mathematics, Qiangji Program<br>Ranked first, GPA 4.40/5.00. <a href="transcript-hust.pdf">Interim transcript (March 2025)</a></dd>
+    </dl>
   </section>
-  <section class="group">
+  <section id="experience">
+    <h2>Research experience</h2>
+    <dl>
+      <dt>Sep 2024–present</dt><dd><strong>HUST</strong>, research intern in Xiaojin Zhang’s lab. I work on fairness, robustness and privacy in federated learning.</dd>
+      <dt>Jun–Nov 2023</dt><dd><strong>Answer.AI</strong>, research intern. I implemented and evaluated algorithms for mathematical problem solving.</dd>
+      <dt>Jun–Sep 2023</dt><dd><strong>Peking University</strong>, AI-for-Math Summer Program. I worked on <a href="https://github.com/jjdishere/neukirch">formalizing the first two chapters</a> of Neukirch’s <i>Algebraic Number Theory</i> in Lean.</dd>
+    </dl>
+  </section>
+  <section class="honors">
     <h2>Selected honors</h2>
-    <div class="misc">
-      <div class="date">2025</div><p>Outstanding Graduate, HUST</p>
-      <div class="date">2024</div><p>Mathematical Contest in Modeling, Finalist (top 1.7%)</p>
-      <div class="date">2023</div><p>National Mathematics Competition, Second Prize</p>
-      <div class="date">2022</div><p>National Scholarship</p>
-    </div>
+    <dl>
+      <dt>2025</dt><dd>Outstanding Graduate, School of Mathematics and Statistics, HUST</dd>
+      <dt>2024</dt><dd>Mathematical Contest in Modeling, Finalist (top 1.7%)</dd>
+      <dt>2023</dt><dd>National Mathematics Competition, Second Prize</dd>
+      <dt>2022</dt><dd>National Scholarship</dd>
+    </dl>
   </section>
 </main>
-<footer id="cv"><span>Tiantong Sun &nbsp;·&nbsp; December 2026</span><a href="mailto:tsun20@gmu.edu">tsun20@gmu.edu</a><a href="#top">Back to top ↑</a></footer>
-<script>
-const el = id => document.getElementById(id);
-const slider = el('height');
-const fmt = x => String(+x.toFixed(2)).replace('-', '−');
-function draw() {
-  const y = +slider.value, x = Math.sqrt(Math.max(0, 25-y*y));
-  const px = 118+19*x, py = 117-19*y;
-  const d = Math.max(-y,0), score = (d*d/25).toFixed(2);
-  el('vector').setAttribute('d','M118 117L'+px+' '+py);
-  el('distance').setAttribute('d',y<0?'M'+px+' 117V'+py:'M0 0');
-  el('coordinates').textContent='B  ('+fmt(x)+', '+fmt(y)+')';
-  el('metric').textContent='Score  '+(d>0 && +score===0?'<0.01':score);
-  const status = y < 0 ? 'B lies '+fmt(d)+(d===1?' unit':' units')+' outside the cone.' :
-    y===3 ? 'B coincides with A inside the cone.' : y===0 || x===0 ? 'B lies on the boundary of the cone.' : 'B lies inside the cone.';
-  const short = +(d*d/25).toFixed(4);
-  el('explanation').textContent = status+' Its squared distance divided by squared length is '+fmt(d*d)+'/25 = '+short+'.';
-  el('plot-desc').textContent = 'A is in the positive quadrant. Both vectors have length five. '+status+' B’s cone score is '+short+'.';
-  slider.setAttribute('aria-valuetext',fmt(y)+', cone score '+short);
-}
-slider.addEventListener('input',draw);
-el('reset').addEventListener('click',()=>{slider.value=-3;draw()});
-draw();
-</script>
+<footer><span>Tiantong Sun &nbsp;·&nbsp; December 2026</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
