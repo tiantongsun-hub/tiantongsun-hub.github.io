@@ -1,44 +1,159 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tiantong Sun | Trustworthy Learning</title>
-<meta name="description" content="Tiantong Sun, M.S. student in Computer Science at George Mason University. Research in trustworthy learning, federated learning, and personalized agents.">
-<style>
-:root{color-scheme:light;--ink:#182e35;--muted:#56686b;--accent:#146859;--line:#dbe4df;--paper:#fafbf8}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);text-underline-offset:4px}a:hover{color:#092e28}a:focus-visible{outline:3px solid #dba14c;outline-offset:5px}header,main,footer{max-width:1040px;margin:auto;padding:0 32px}nav{display:flex;justify-content:space-between;gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}nav a{text-decoration:none;font-size:14px}nav .links{display:flex;gap:24px}.brand{font-weight:700;letter-spacing:.04em}.hero{padding:76px 0 58px;max-width:850px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--accent)}h1{font-family:Georgia,serif;font-size:clamp(48px,8vw,76px);font-weight:400;letter-spacing:-.045em;line-height:1.1;margin:18px 0}h2{font:400 31px/1.2 Georgia,serif;margin:0 0 24px}h3{font-size:20px;line-height:1.4;margin:0 0 8px}.lead{font-size:23px;line-height:1.55;max-width:760px}.muted,.meta{color:var(--muted)}.meta{font-size:14px}.contact{display:flex;gap:22px;flex-wrap:wrap;margin-top:25px}.section{padding:40px 0;border-top:1px solid var(--line)}.intro{max-width:800px}.research{display:grid;grid-template-columns:160px 1fr;gap:32px}.research article{padding-bottom:30px;margin-bottom:26px;border-bottom:1px solid var(--line)}.research article:last-child{border:0;margin:0;padding:0}.research p{margin:12px 0}.tag{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}.paper-links{display:flex;gap:20px;font-size:14px}.education{display:grid;grid-template-columns:1fr 1fr;gap:35px}footer{font-size:13px;color:var(--muted);padding-top:30px;padding-bottom:40px;border-top:1px solid var(--line)}@media(max-width:650px){header,main,footer{padding-left:22px;padding-right:22px}.hero{padding:46px 0}.research,.education{grid-template-columns:1fr;gap:16px}nav{flex-wrap:wrap}nav .links{gap:14px;flex-wrap:wrap}.lead{font-size:20px}}
-
-.research{display:block}.research>h2{margin-bottom:34px}.paper-row{display:grid;grid-template-columns:300px minmax(0,1fr);gap:30px;align-items:start}.paper-figure{margin:0;padding-top:5px;position:sticky;top:24px}.paper-figure a{display:block;background:white;border:1px solid var(--line);border-radius:10px;padding:10px;transition:box-shadow .2s}.paper-figure a:hover{box-shadow:0 6px 22px #182e3515}.paper-figure img{display:block;width:100%;height:auto}.paper-figure figcaption{font-size:12px;line-height:1.5;color:var(--muted);margin-top:10px}.paper-copy{min-width:0}.paper-copy h3{font-size:19px}@media(max-width:760px){.paper-row{grid-template-columns:1fr;gap:20px}.paper-figure{position:static;max-width:440px;width:100%;margin:auto}.paper-copy h3{font-size:20px}}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiantong Sun · George Mason University</title>
+<meta name="description" content="Tiantong Sun studies trustworthy federated learning, privacy and LLM evaluation. Explore FUSE code and benchmarks, FedPix and an interactive MATH500 analysis.">
+<link rel="canonical" href="https://tiantongsun-hub.github.io/">
+<meta property="og:title" content="Tiantong Sun · Research">
+<meta property="og:description" content="Fairness and robustness in federated learning, selective sharing and LLM evaluation.">
+<meta property="og:image" content="https://tiantongsun-hub.github.io/fuse-figure.png">
+<link rel="stylesheet" href="research.css">
 </head>
-<body>
-<header><nav aria-label="Main navigation"><a class="brand" href="#">TIANTONG SUN</a><div class="links"><a href="#research">Research</a><a href="#experience">Experience</a><a href="RESUME-STT.pdf?v=fed8d87fb862">Resume</a><a href="mailto:tsun20@gmu.edu">Contact</a></div></nav></header>
-<main>
-<section class="hero"><div class="eyebrow">Trustworthy learning · Federated intelligence</div><h1>Tiantong Sun</h1><p class="lead">How can learning systems reject harmful information without losing useful differences?</p><p class="intro muted">I am currently an M.S. student in Computer Science at George Mason University. Before that, I studied Mathematics and Applied Mathematics at Huazhong University of Science and Technology (HUST) from 2021 to 2025. I am also a research intern in Xiaojin Zhang’s lab at HUST, where I have been advised by Wei Chen, Xiaojin Zhang, and Qiang Yang. My research connects fairness, robustness, privacy, and personalization in collaborative learning. My interests include trustworthy AI, federated learning, LLM post-training, agent harness optimization, and personalized agents. <strong>I am interested in Ph.D. opportunities starting in Fall 2027.</strong></p><div class="contact"><a href="mailto:tsun20@gmu.edu">tsun20@gmu.edu</a><a href="https://github.com/tiantongsun-hub">GitHub ↗</a><a href="RESUME-STT.pdf?v=fed8d87fb862">Resume (PDF) ↗</a></div></section>
-<section id="research" class="section research"><h2>Research</h2><div>
-<article id="fuse" class="paper-row"><figure class="paper-figure"><a href="fuse-figure.png" target="_blank" rel="noopener" aria-label="View full-size figure: fuse"><img src="fuse-figure.png" alt="FUSE: structure-aware screening of fair client updates." loading="lazy"></a><figcaption>Figure 2 · FUSE overview · Click to enlarge</figcaption></figure><div class="paper-copy"><div class="tag">Fairness + robustness</div><h3>FUSE: Fairness-aware Update Screening against Byzantine Exploitation in q-Fair Federated Learning</h3><div class="meta"><strong>Tiantong Sun</strong>, Jinlin Liu, Xingru Wei, Zequan Fang, Wei Chen, Qiang Yang, Xiaojin Zhang<br>First author · Preprint, 2026 · ICLR 2027, under review</div><p>Fairness mechanisms can amplify honest updates, making them look suspicious to a defense. I study how collaborative learning can distinguish malicious contributions without suppressing the participants that fairness is intended to protect.</p><p class="meta"><strong>My contribution:</strong> Formulated the problem, proposed the core idea and FUSE algorithm, developed the theoretical proofs, and designed and conducted all experiments. Supervised by Wei Chen, Xiaojin Zhang, and Qiang Yang.</p><div class="paper-links"><a href="https://arxiv.org/abs/2610.20264">Paper / abstract ↗</a><a href="https://arxiv.org/pdf/2610.20264">PDF ↗</a></div></div></article>
-<article id="fedpix" class="paper-row"><figure class="paper-figure"><a href="fedpix-figure.png" target="_blank" rel="noopener" aria-label="View full-size figure: fedpix"><img src="fedpix-figure.png" alt="FedPix: lightweight client encoding and server-side representation learning." loading="lazy"></a><figcaption>Figure 3 · FedPix workflow · Click to enlarge</figcaption></figure><div class="paper-copy"><div class="tag">Selective sharing + privacy</div><h3>FedPix: Learning What to Share with Less Leakage in Federated Intelligence</h3><div class="meta">Jingwei Zhao*, <strong>Tiantong Sun*</strong>, Yuanyuan Song, Jinhuan Guo, Zishuo Wei, Shengyu Huang, Ziyuan Ren, Wei Chen, Xiaojin Zhang<br>* Equal contribution · Preprint, 2026 · AAAI 2027, under review</div><p>What information should leave a client? We investigate sharing compact, visually inspectable representations that retain task-relevant information while limiting reconstruction. The privacy evaluation is empirical; it is not a formal privacy guarantee.</p><p class="meta"><strong>My contribution:</strong> Helped formulate the core research problem, proposed the core algorithm, and developed its theoretical proofs. Supervised by Wei Chen and Xiaojin Zhang.</p><div class="paper-links"><a href="https://arxiv.org/abs/2610.21194">Paper / abstract ↗</a><a href="https://arxiv.org/pdf/2610.21194">PDF ↗</a></div></div></article>
-<article id="shortcut-learning" class="paper-row"><figure class="paper-figure"><a href="shortcut-learning-figure.png" target="_blank" rel="noopener" aria-label="View full-size figure: shortcut-learning"><img src="shortcut-learning-figure.png" alt="LCSC: learn decodable perturbation codes and release protected images." loading="lazy"></a><figcaption>Figure 2 · LCSC architecture · Click to enlarge</figcaption></figure><div class="paper-copy"><div class="tag">Learning behavior + data protection</div><h3>From Unlearnable Outcomes to Decodable Shortcut Codes</h3><div class="meta">Research project · Second author · ICLR 2027, under review</div><p>Low clean accuracy does not tell us what a model has learned. This project examines when perturbations act as decodable shortcuts, connecting data protection to the information that learners actually use.</p><p class="meta"><strong>My contribution:</strong> Analyzed the problem, formulated the optimization problem, and proposed the algorithm. Supervised by Wei Chen and Xiaojin Zhang.</p></div></article>
-<article id="agents"><div class="tag">Ongoing research</div><h3>Personalized Federated Harness</h3><div class="meta">September 2026–present · Ongoing</div><p>I am exploring when experience should transfer across agents with different users, tasks, and capabilities. My goal is to connect robust collaboration with selective sharing, so that shared experience helps the particular learner receiving it.</p></article>
-</div></section>
-<section id="education" class="section"><h2>Education</h2><div class="education"><div><h3>George Mason University</h3><div>M.S. in Computer Science</div><div class="meta">2025–2027 (expected)</div></div><div><h3>Huazhong University of Science and Technology</h3><div>B.S. in Mathematics and Applied Mathematics</div><div class="meta">2021–2025 · Qiangji Program (National Strong Foundation Plan)<br>Rank: 1 · GPA: 4.4/5 · Average: 89.7/100</div></div></div></section>
-<section id="experience" class="section"><h2>Research experience &amp; projects</h2>
-<article><h3>Research Intern · Xiaojin Zhang’s Lab, HUST <span style="font-weight:400">(Advised by Wei Chen, Xiaojin Zhang, and Qiang Yang)</span></h3><div class="meta">September 2024–present</div><p>My research focuses on trustworthy and federated learning, including FUSE, FedPix, and unlearnable examples.</p></article>
-<article><h3>AI-for-Math Summer Program · Peking University</h3><div class="meta">June–September 2023</div><p>Formalized Chapters 1–2 of Neukirch’s <em>Algebraic Number Theory</em> in Lean. <a href="https://github.com/jjdishere/neukirch">Project repository ↗</a></p></article>
-<article><h3>Research Intern, AI for Mathematics · Answer.AI</h3><div class="meta">June–November 2023</div><p>Implemented and evaluated lightweight algorithmic improvements for AI-based mathematical problem solving, with a focus on answer accuracy.</p></article>
-</section>
-<section class="section"><h2>Awards &amp; scholarships</h2><ul>
-<li><strong>National Scholarship</strong> · 2022</li>
-<li><strong>Outstanding Graduate, HUST</strong> · 2025</li>
-<li><strong>MCM Finalist Award</strong> · Top 1.7% · 2024</li>
-<li><strong>National Mathematics Competition, Second Prize</strong> · 2023</li>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <h1>Tiantong Sun</h1>
+  <nav aria-label="Main">
+    <a href="#research">Research</a><a href="#notes">Notes</a><a href="#education">Background</a>
+    <a href="RESUME-STT.pdf?v=fed8d87fb862">CV ↗</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="intro">
+    <div class="bio">
+      <p>I’m an M.S. student in Computer Science at George Mason University. I also work with Wei Chen, Xiaojin Zhang and Qiang Yang as a research intern at Huazhong University of Science and Technology (HUST).</p>
+      <p class="lead">When a client sends an unusually large update, is it attacking the model or struggling to learn?</p>
+      <p>I study how learning systems can use information from people whose data differ. In <a href="#fuse">FUSE</a>, I ask which updates to trust. In <a href="#fedpix">FedPix</a>, I ask what clients need to share in the first place.</p>
+      <p class="call">I’m applying for Ph.D. positions starting in Fall 2027.</p>
+      <div class="links"><a href="mailto:tsun20@gmu.edu">tsun20@gmu.edu</a><a href="RESUME-STT.pdf?v=fed8d87fb862">CV (PDF)</a><a href="https://github.com/tiantongsun-hub">GitHub</a></div>
+    </div>
+    <figure class="example" id="demo">
+      <div class="between"><span class="kicker">FUSE &nbsp; / &nbsp; Interactive example</span><button id="reset" type="button">Reset</button></div>
+      <svg viewBox="0 0 390 234" role="img" aria-labelledby="plot-title plot-desc">
+        <title id="plot-title">Two client updates with the same length</title>
+        <desc id="plot-desc">The trusted cone is the positive quadrant. A is inside. B is three units below the cone.</desc>
+        <defs>
+          <pattern id="grid" width="19" height="19" x="4" y="3" patternUnits="userSpaceOnUse"><path d="M19 0H0V19" fill="none" stroke="#becbc4" stroke-width=".65"/></pattern>
+          <marker id="green" orient="auto" markerWidth="5" markerHeight="5" refX="4" refY="2.5"><path d="M0 0L5 2.5L0 5Z" fill="#006957"/></marker>
+          <marker id="red" orient="auto" markerWidth="5" markerHeight="5" refX="4" refY="2.5"><path d="M0 0L5 2.5L0 5Z" fill="#a6421d"/></marker>
+        </defs>
+        <path d="M118 117V3H232V117Z" fill="#dceee5"/>
+        <rect x="4" y="3" width="228" height="228" fill="url(#grid)"/>
+        <path d="M4 117H232 M118 3V231" stroke="#8b9f98" stroke-width="1.1"/>
+        <circle cx="118" cy="117" r="95" stroke="#809693" stroke-width="1.25" fill="none" stroke-dasharray="4 4"/>
+        <path d="M118 117L194 60" stroke="#006957" stroke-width="2.7" marker-end="url(#green)"/>
+        <path id="distance" d="M194 117V174" fill="none" stroke="#a6421d" stroke-width="1.8" stroke-dasharray="3.5 3"/>
+        <path id="vector" d="M118 117L194 174" stroke="#a6421d" stroke-width="2.7" marker-end="url(#red)"/>
+        <circle cx="118" cy="117" r="3.5" fill="#162e34"/>
+        <g font-size="15" font-family="Georgia,serif" font-style="italic"><text x="100" y="134" fill="#52666b">0</text><text x="126" y="19" fill="#006957">trusted cone</text></g>
+        <g font-family="Segoe UI,Arial,sans-serif" font-size="15">
+          <text x="256" y="48" fill="#006957" font-weight="600">A  (4, 3)</text>
+          <text x="256" y="69" fill="#52666b">Score  0.00</text>
+          <text x="256" y="115" fill="#162e34" font-family="Georgia,serif" font-size="19">Both lengths</text>
+          <text x="256" y="136" fill="#162e34" font-family="Georgia,serif" font-size="19">stay at 5.</text>
+          <text x="256" y="181" fill="#a6421d" id="coordinates" font-weight="600">B  (4, −3)</text>
+          <text x="256" y="202" fill="#52666b" id="metric">Score  0.36</text>
+        </g>
+      </svg>
+      <label for="height">Move B’s vertical coordinate</label>
+      <input type="range" min="-5" max="5" step="0.1" value="-3" id="height">
+      <figcaption aria-live="polite" id="explanation">B lies 3 units outside the cone. Its squared distance divided by squared length is 9/25 = <strong id="score">0.36</strong>.</figcaption>
+      <div class="links"><a href="fuse.html">How FUSE works</a><a href="https://github.com/tiantongsun-hub/fuse-qffl/blob/main/demo.py">Python example ↗</a></div>
+    </figure>
+  </div>
 
-<li><strong>Outstanding Undergraduate Student, School of Mathematics and Statistics</strong> · Top 1%; selected for personalized research training · 2022</li>
-<li><strong>School Merit Student Scholarship</strong> · 2022, 2023</li>
-</ul></section>
-<section class="section"><h2>Leadership</h2><h3>Executive President, Union of Outstanding Undergraduate Students</h3><p class="meta">September 2023–March 2025</p></section>
-<section class="section"><h2>Technical skills</h2><p>Python · PyTorch · Hugging Face · PEFT / LoRA · Lean · Linux · HPC / Slurm · MATLAB</p></section>
-<section id="cv" class="section"><h2>Resume</h2><p><a href="RESUME-STT.pdf?v=fed8d87fb862">View Resume (PDF)</a> · <a href="RESUME-STT.pdf?v=fed8d87fb862" download>Download Resume</a> · <a href="transcript-hust.pdf">HUST transcript (PDF)</a></p><p>For research inquiries, please contact <a href="mailto:tsun20@gmu.edu">tsun20@gmu.edu</a>.</p></section>
-</main><footer>Tiantong Sun · <a href="mailto:tsun20@gmu.edu">tsun20@gmu.edu</a> · Updated November 2026</footer>
-</body></html>
+  <section id="research" class="group">
+    <h2>Selected research</h2>
+    <article class="paper" id="fuse">
+      <figure><a href="fuse-figure.png"><img src="fuse-figure.png" alt="Trusted class directions, scale screening and cone distance in FUSE." width="1392" height="840"></a><figcaption>FUSE · <a href="fuse-figure.png">Enlarge figure</a></figcaption></figure>
+      <div>
+        <div class="meta">First author &nbsp;·&nbsp; Preprint, 2026</div>
+        <h3><a href="fuse.html">FUSE: Fairness-aware Update Screening against Byzantine Exploitation in <i>q</i>-Fair Federated Learning</a></h3>
+        <p class="byline"><strong>Tiantong Sun</strong>, Jinlin Liu, Xingru Wei, Zequan Fang, Wei Chen, Qiang Yang, Xiaojin Zhang</p>
+        <p>Fairness can amplify an honest client’s update. I developed a way to check its scale and direction against trusted class updates. On CIFAR-10, FUSE reached <strong>73.88%</strong> mean worst-attack accuracy across five seeds, compared with 43.81% for FLTrust.</p>
+        <p class="role">I formulated the problem, proposed FUSE, developed the proofs and ran the experiments.</p>
+        <div class="links"><a href="https://arxiv.org/abs/2610.20264">arXiv</a><a href="https://arxiv.org/pdf/2610.20264">PDF</a><a href="https://github.com/tiantongsun-hub/fuse-qffl">Code</a><a href="fuse.html#results">Benchmarks</a><a href="FUSE-Tiantong-Sun.pdf">One-page summary</a><a href="fuse.bib" download>BibTeX</a></div>
+      </div>
+    </article>
+    <article class="paper" id="fedpix">
+      <figure><a href="fedpix-figure.png"><img class="portrait" src="fedpix-figure.png" width="720" height="628" loading="lazy" alt="FedPix workflow for learning which visual information to preserve."></a><figcaption>FedPix · <a href="fedpix-figure.png">Enlarge figure</a></figcaption></figure>
+      <div>
+        <div class="meta">Equal contribution &nbsp;·&nbsp; Preprint, 2026</div>
+        <h3><a href="https://arxiv.org/abs/2610.21194">FedPix: Learning What to Share with Less Leakage in Federated Intelligence</a></h3>
+        <p class="byline">Jingwei Zhao*, <strong>Tiantong Sun*</strong>, Yuanyuan Song, Jinhuan Guo, Zishuo Wei, Shengyu Huang, Ziyuan Ren, Wei Chen, Xiaojin Zhang &nbsp; <span>* Equal contribution</span></p>
+        <p>Can an image retain enough information for classification while revealing less about the original? FedPix learns a compact image that clients can inspect. We measure how well an attacker can reconstruct the input under the evaluated attacks. Formal privacy guarantees remain open.</p>
+        <p class="role">I helped formulate the problem, proposed the core algorithm and developed the proofs.</p>
+        <div class="links"><a href="https://arxiv.org/abs/2610.21194">arXiv</a><a href="https://arxiv.org/pdf/2610.21194">PDF</a><a href="fedpix.bib" download>BibTeX</a></div>
+      </div>
+    </article>
+  </section>
 
-
+  <section id="notes" class="group">
+    <h2>Research notes &amp; open questions</h2>
+    <div class="split">
+      <article>
+        <div class="kicker">LLM post-training &nbsp; / &nbsp; Evaluation</div>
+        <h3><a href="math500.html">Does answer order matter?</a></h3>
+        <p>On two MATH500 problems, the recorded grader labels disagree on the order of the same two roots. Accepting both orders changes 56 labels in a pool of 32,000 responses. Explore how grading and the number of draws affect a base model and its GRPO counterpart.</p>
+        <div class="links"><a href="math500.html">Try the scoring check →</a></div>
+      </article>
+      <article id="agents">
+        <div class="kicker">Personalized agents &nbsp; / &nbsp; Proposal</div>
+        <h3>When should one agent reuse another’s experience?</h3>
+        <p>My next question is whether a shared strategy helps the particular user who receives it. I would compare local memory, unconditional sharing and selective sharing on the same tasks, holding the token budget fixed and tracking which users lose accuracy.</p>
+        <div class="links"><a href="fuse.html#next">A related test for FUSE →</a></div>
+      </article>
+    </div>
+    <div id="shortcut-learning" class="rq">
+      <h3>From Unlearnable Outcomes to Decodable Shortcut Codes</h3>
+      <p class="role">Work in progress · Second author. I helped refine the bilevel formulation and algorithm for studying how models use shortcuts in protected images. <a href="shortcut-learning-figure.png">Method figure</a></p>
+    </div>
+  </section>
+  <section class="group" id="education">
+    <h2>Education &amp; experience</h2>
+    <div class="misc">
+      <div class="date">2025–2027 (expected)</div><p><strong>George Mason University</strong> · M.S. in Computer Science</p>
+      <div class="date">2021–2025</div><p><strong>Huazhong University of Science and Technology</strong> · B.S. in Mathematics and Applied Mathematics, Qiangji Program. Ranked first, GPA 4.40/5.00. <a href="transcript-hust.pdf">Interim transcript (March 2025)</a></p>
+      <div class="date" id="experience">Sep 2024–present</div><p><strong>HUST, Xiaojin Zhang’s lab</strong> · Research intern in trustworthy and federated learning.</p>
+      <div class="date">Jun–Sep 2023</div><p><strong>Peking University</strong> · AI-for-Math Summer Program. I worked on <a href="https://github.com/jjdishere/neukirch">formalizing the first two chapters</a> of Neukirch’s <i>Algebraic Number Theory</i> in Lean.</p>
+      <div class="date">Jun–Nov 2023</div><p><strong>Answer.AI</strong> · Research intern. I implemented and evaluated algorithms for mathematical problem solving.</p>
+    </div>
+  </section>
+  <section class="group">
+    <h2>Selected honors</h2>
+    <div class="misc">
+      <div class="date">2025</div><p>Outstanding Graduate, HUST</p>
+      <div class="date">2024</div><p>Mathematical Contest in Modeling, Finalist (top 1.7%)</p>
+      <div class="date">2023</div><p>National Mathematics Competition, Second Prize</p>
+      <div class="date">2022</div><p>National Scholarship</p>
+    </div>
+  </section>
+</main>
+<footer id="cv"><span>Tiantong Sun &nbsp;·&nbsp; December 2026</span><a href="mailto:tsun20@gmu.edu">tsun20@gmu.edu</a><a href="#top">Back to top ↑</a></footer>
+<script>
+const el = id => document.getElementById(id);
+const slider = el('height');
+const fmt = x => String(+x.toFixed(2)).replace('-', '−');
+function draw() {
+  const y = +slider.value, x = Math.sqrt(Math.max(0, 25-y*y));
+  const px = 118+19*x, py = 117-19*y;
+  const d = Math.max(-y,0), score = (d*d/25).toFixed(2);
+  el('vector').setAttribute('d','M118 117L'+px+' '+py);
+  el('distance').setAttribute('d',y<0?'M'+px+' 117V'+py:'M0 0');
+  el('coordinates').textContent='B  ('+fmt(x)+', '+fmt(y)+')';
+  el('metric').textContent='Score  '+(d>0 && +score===0?'<0.01':score);
+  const status = y < 0 ? 'B lies '+fmt(d)+(d===1?' unit':' units')+' outside the cone.' :
+    y===3 ? 'B coincides with A inside the cone.' : y===0 || x===0 ? 'B lies on the boundary of the cone.' : 'B lies inside the cone.';
+  const short = +(d*d/25).toFixed(4);
+  el('explanation').textContent = status+' Its squared distance divided by squared length is '+fmt(d*d)+'/25 = '+short+'.';
+  el('plot-desc').textContent = 'A is in the positive quadrant. Both vectors have length five. '+status+' B’s cone score is '+short+'.';
+  slider.setAttribute('aria-valuetext',fmt(y)+', cone score '+short);
+}
+slider.addEventListener('input',draw);
+el('reset').addEventListener('click',()=>{slider.value=-3;draw()});
+draw();
+</script>
+</body>
+</html>

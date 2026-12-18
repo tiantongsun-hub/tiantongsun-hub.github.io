@@ -1,0 +1,321 @@
+dataset_model,method,metric,accuracy_percent,completed_seeds
+CIFAR-10 / ResNet-18,q-FFL,Clean,76.96,5
+CIFAR-10 / ResNet-18,q-FFL,Sign,76.47,5
+CIFAR-10 / ResNet-18,q-FFL,IPM,,
+CIFAR-10 / ResNet-18,q-FFL,Gaussian,13.81,3
+CIFAR-10 / ResNet-18,q-FFL,ALIE,63.43,5
+CIFAR-10 / ResNet-18,q-FFL,Min-Max,14.76,4
+CIFAR-10 / ResNet-18,q-FFL,Min-Sum,14.05,5
+CIFAR-10 / ResNet-18,q-FFL,Magnitude,43.45,4
+CIFAR-10 / ResNet-18,q-FFL,Worst attack · global,,
+CIFAR-10 / ResNet-18,q-FFL,Worst attack · worst 10% of clients,,
+CIFAR-10 / ResNet-18,H-nobs,Clean,76.96,5
+CIFAR-10 / ResNet-18,H-nobs,Sign,12.19,3
+CIFAR-10 / ResNet-18,H-nobs,IPM,57.13,5
+CIFAR-10 / ResNet-18,H-nobs,Gaussian,79.28,5
+CIFAR-10 / ResNet-18,H-nobs,ALIE,35.65,5
+CIFAR-10 / ResNet-18,H-nobs,Min-Max,42.86,5
+CIFAR-10 / ResNet-18,H-nobs,Min-Sum,20.15,5
+CIFAR-10 / ResNet-18,H-nobs,Magnitude,76.96,5
+CIFAR-10 / ResNet-18,H-nobs,Worst attack · global,12.19,3
+CIFAR-10 / ResNet-18,H-nobs,Worst attack · worst 10% of clients,0.35,3
+CIFAR-10 / ResNet-18,Trimmed Mean,Clean,70.56,5
+CIFAR-10 / ResNet-18,Trimmed Mean,Sign,59.66,5
+CIFAR-10 / ResNet-18,Trimmed Mean,IPM,44.84,5
+CIFAR-10 / ResNet-18,Trimmed Mean,Gaussian,79.45,5
+CIFAR-10 / ResNet-18,Trimmed Mean,ALIE,39.27,5
+CIFAR-10 / ResNet-18,Trimmed Mean,Min-Max,13.37,5
+CIFAR-10 / ResNet-18,Trimmed Mean,Min-Sum,14.06,5
+CIFAR-10 / ResNet-18,Trimmed Mean,Magnitude,74.35,5
+CIFAR-10 / ResNet-18,Trimmed Mean,Worst attack · global,13.18,5
+CIFAR-10 / ResNet-18,Trimmed Mean,Worst attack · worst 10% of clients,1.28,5
+CIFAR-10 / ResNet-18,Krum,Clean,63.66,5
+CIFAR-10 / ResNet-18,Krum,Sign,44.69,5
+CIFAR-10 / ResNet-18,Krum,IPM,62.78,5
+CIFAR-10 / ResNet-18,Krum,Gaussian,60.21,5
+CIFAR-10 / ResNet-18,Krum,ALIE,22.24,5
+CIFAR-10 / ResNet-18,Krum,Min-Max,61.58,5
+CIFAR-10 / ResNet-18,Krum,Min-Sum,45.62,5
+CIFAR-10 / ResNet-18,Krum,Magnitude,63.56,5
+CIFAR-10 / ResNet-18,Krum,Worst attack · global,21.67,5
+CIFAR-10 / ResNet-18,Krum,Worst attack · worst 10% of clients,9.78,5
+CIFAR-10 / ResNet-18,FLTrust,Clean,81.31,5
+CIFAR-10 / ResNet-18,FLTrust,Sign,81.29,5
+CIFAR-10 / ResNet-18,FLTrust,IPM,81.31,5
+CIFAR-10 / ResNet-18,FLTrust,Gaussian,81.25,5
+CIFAR-10 / ResNet-18,FLTrust,ALIE,55.13,5
+CIFAR-10 / ResNet-18,FLTrust,Min-Max,48.84,5
+CIFAR-10 / ResNet-18,FLTrust,Min-Sum,43.81,5
+CIFAR-10 / ResNet-18,FLTrust,Magnitude,79.44,5
+CIFAR-10 / ResNet-18,FLTrust,Worst attack · global,43.81,5
+CIFAR-10 / ResNet-18,FLTrust,Worst attack · worst 10% of clients,30.53,5
+CIFAR-10 / ResNet-18,BOBA (cls.),Clean,81.93,5
+CIFAR-10 / ResNet-18,BOBA (cls.),Sign,72.68,5
+CIFAR-10 / ResNet-18,BOBA (cls.),IPM,10.93,5
+CIFAR-10 / ResNet-18,BOBA (cls.),Gaussian,81.58,5
+CIFAR-10 / ResNet-18,BOBA (cls.),ALIE,72.00,5
+CIFAR-10 / ResNet-18,BOBA (cls.),Min-Max,17.31,5
+CIFAR-10 / ResNet-18,BOBA (cls.),Min-Sum,17.83,5
+CIFAR-10 / ResNet-18,BOBA (cls.),Magnitude,73.64,5
+CIFAR-10 / ResNet-18,BOBA (cls.),Worst attack · global,10.93,5
+CIFAR-10 / ResNet-18,BOBA (cls.),Worst attack · worst 10% of clients,0.66,5
+CIFAR-10 / ResNet-18,FedAA,Clean,75.07,5
+CIFAR-10 / ResNet-18,FedAA,Sign,45.32,5
+CIFAR-10 / ResNet-18,FedAA,IPM,74.07,4
+CIFAR-10 / ResNet-18,FedAA,Gaussian,72.60,5
+CIFAR-10 / ResNet-18,FedAA,ALIE,61.44,5
+CIFAR-10 / ResNet-18,FedAA,Min-Max,22.54,5
+CIFAR-10 / ResNet-18,FedAA,Min-Sum,43.07,5
+CIFAR-10 / ResNet-18,FedAA,Magnitude,66.07,5
+CIFAR-10 / ResNet-18,FedAA,Worst attack · global,22.15,4
+CIFAR-10 / ResNet-18,FedAA,Worst attack · worst 10% of clients,10.27,4
+CIFAR-10 / ResNet-18,FUSE,Clean,82.25,5
+CIFAR-10 / ResNet-18,FUSE,Sign,79.29,5
+CIFAR-10 / ResNet-18,FUSE,IPM,80.59,5
+CIFAR-10 / ResNet-18,FUSE,Gaussian,82.30,5
+CIFAR-10 / ResNet-18,FUSE,ALIE,77.74,5
+CIFAR-10 / ResNet-18,FUSE,Min-Max,82.17,5
+CIFAR-10 / ResNet-18,FUSE,Min-Sum,82.19,5
+CIFAR-10 / ResNet-18,FUSE,Magnitude,81.12,5
+CIFAR-10 / ResNet-18,FUSE,Worst attack · global,73.88,5
+CIFAR-10 / ResNet-18,FUSE,Worst attack · worst 10% of clients,63.58,5
+MNIST / MLP,q-FFL,Clean,94.90,5
+MNIST / MLP,q-FFL,Sign,93.24,5
+MNIST / MLP,q-FFL,IPM,,
+MNIST / MLP,q-FFL,Gaussian,62.99,3
+MNIST / MLP,q-FFL,ALIE,94.29,5
+MNIST / MLP,q-FFL,Min-Max,48.54,3
+MNIST / MLP,q-FFL,Min-Sum,56.03,3
+MNIST / MLP,q-FFL,Magnitude,68.76,3
+MNIST / MLP,q-FFL,Worst attack · global,,
+MNIST / MLP,q-FFL,Worst attack · worst 10% of clients,,
+MNIST / MLP,H-nobs,Clean,94.90,5
+MNIST / MLP,H-nobs,Sign,14.82,3
+MNIST / MLP,H-nobs,IPM,91.09,5
+MNIST / MLP,H-nobs,Gaussian,94.90,5
+MNIST / MLP,H-nobs,ALIE,93.45,5
+MNIST / MLP,H-nobs,Min-Max,94.80,5
+MNIST / MLP,H-nobs,Min-Sum,65.54,3
+MNIST / MLP,H-nobs,Magnitude,94.90,5
+MNIST / MLP,H-nobs,Worst attack · global,14.82,3
+MNIST / MLP,H-nobs,Worst attack · worst 10% of clients,1.91,3
+MNIST / MLP,Trimmed Mean,Clean,94.90,5
+MNIST / MLP,Trimmed Mean,Sign,85.77,5
+MNIST / MLP,Trimmed Mean,IPM,87.30,4
+MNIST / MLP,Trimmed Mean,Gaussian,94.84,5
+MNIST / MLP,Trimmed Mean,ALIE,65.65,3
+MNIST / MLP,Trimmed Mean,Min-Max,48.61,3
+MNIST / MLP,Trimmed Mean,Min-Sum,48.74,3
+MNIST / MLP,Trimmed Mean,Magnitude,95.33,5
+MNIST / MLP,Trimmed Mean,Worst attack · global,48.24,3
+MNIST / MLP,Trimmed Mean,Worst attack · worst 10% of clients,37.25,3
+MNIST / MLP,Krum,Clean,93.99,5
+MNIST / MLP,Krum,Sign,90.45,5
+MNIST / MLP,Krum,IPM,93.42,5
+MNIST / MLP,Krum,Gaussian,93.99,5
+MNIST / MLP,Krum,ALIE,63.99,3
+MNIST / MLP,Krum,Min-Max,94.00,5
+MNIST / MLP,Krum,Min-Sum,93.76,5
+MNIST / MLP,Krum,Magnitude,93.99,5
+MNIST / MLP,Krum,Worst attack · global,63.99,3
+MNIST / MLP,Krum,Worst attack · worst 10% of clients,56.14,3
+MNIST / MLP,FLTrust,Clean,94.96,5
+MNIST / MLP,FLTrust,Sign,93.30,5
+MNIST / MLP,FLTrust,IPM,93.34,5
+MNIST / MLP,FLTrust,Gaussian,94.98,5
+MNIST / MLP,FLTrust,ALIE,93.10,5
+MNIST / MLP,FLTrust,Min-Max,89.97,5
+MNIST / MLP,FLTrust,Min-Sum,91.77,5
+MNIST / MLP,FLTrust,Magnitude,95.07,5
+MNIST / MLP,FLTrust,Worst attack · global,88.52,5
+MNIST / MLP,FLTrust,Worst attack · worst 10% of clients,79.64,5
+MNIST / MLP,BOBA (cls.),Clean,96.41,5
+MNIST / MLP,BOBA (cls.),Sign,94.45,5
+MNIST / MLP,BOBA (cls.),IPM,11.23,5
+MNIST / MLP,BOBA (cls.),Gaussian,96.41,5
+MNIST / MLP,BOBA (cls.),ALIE,95.70,5
+MNIST / MLP,BOBA (cls.),Min-Max,80.55,5
+MNIST / MLP,BOBA (cls.),Min-Sum,82.26,5
+MNIST / MLP,BOBA (cls.),Magnitude,96.60,5
+MNIST / MLP,BOBA (cls.),Worst attack · global,11.23,5
+MNIST / MLP,BOBA (cls.),Worst attack · worst 10% of clients,0.16,5
+MNIST / MLP,FedAA,Clean,96.42,5
+MNIST / MLP,FedAA,Sign,51.53,5
+MNIST / MLP,FedAA,IPM,85.86,5
+MNIST / MLP,FedAA,Gaussian,96.29,5
+MNIST / MLP,FedAA,ALIE,96.30,5
+MNIST / MLP,FedAA,Min-Max,74.04,5
+MNIST / MLP,FedAA,Min-Sum,60.57,5
+MNIST / MLP,FedAA,Magnitude,96.22,5
+MNIST / MLP,FedAA,Worst attack · global,43.00,5
+MNIST / MLP,FedAA,Worst attack · worst 10% of clients,31.26,5
+MNIST / MLP,FUSE,Clean,93.83,5
+MNIST / MLP,FUSE,Sign,93.15,5
+MNIST / MLP,FUSE,IPM,92.42,5
+MNIST / MLP,FUSE,Gaussian,93.83,5
+MNIST / MLP,FUSE,ALIE,93.81,5
+MNIST / MLP,FUSE,Min-Max,93.84,5
+MNIST / MLP,FUSE,Min-Sum,93.84,5
+MNIST / MLP,FUSE,Magnitude,93.83,5
+MNIST / MLP,FUSE,Worst attack · global,92.42,5
+MNIST / MLP,FUSE,Worst attack · worst 10% of clients,87.07,5
+EMNIST-Balanced / CNN,q-FFL,Clean,63.79,5
+EMNIST-Balanced / CNN,q-FFL,Sign,74.93,5
+EMNIST-Balanced / CNN,q-FFL,IPM,,
+EMNIST-Balanced / CNN,q-FFL,Gaussian,2.13,1
+EMNIST-Balanced / CNN,q-FFL,ALIE,53.66,3
+EMNIST-Balanced / CNN,q-FFL,Min-Max,44.08,3
+EMNIST-Balanced / CNN,q-FFL,Min-Sum,27.01,3
+EMNIST-Balanced / CNN,q-FFL,Magnitude,65.81,5
+EMNIST-Balanced / CNN,q-FFL,Worst attack · global,,
+EMNIST-Balanced / CNN,q-FFL,Worst attack · worst 10% of clients,,
+EMNIST-Balanced / CNN,H-nobs,Clean,63.79,5
+EMNIST-Balanced / CNN,H-nobs,Sign,28.70,2
+EMNIST-Balanced / CNN,H-nobs,IPM,78.66,5
+EMNIST-Balanced / CNN,H-nobs,Gaussian,63.79,5
+EMNIST-Balanced / CNN,H-nobs,ALIE,78.55,3
+EMNIST-Balanced / CNN,H-nobs,Min-Max,52.75,3
+EMNIST-Balanced / CNN,H-nobs,Min-Sum,50.65,3
+EMNIST-Balanced / CNN,H-nobs,Magnitude,63.79,5
+EMNIST-Balanced / CNN,H-nobs,Worst attack · global,28.70,2
+EMNIST-Balanced / CNN,H-nobs,Worst attack · worst 10% of clients,21.64,2
+EMNIST-Balanced / CNN,Trimmed Mean,Clean,80.30,5
+EMNIST-Balanced / CNN,Trimmed Mean,Sign,63.17,5
+EMNIST-Balanced / CNN,Trimmed Mean,IPM,54.93,4
+EMNIST-Balanced / CNN,Trimmed Mean,Gaussian,63.28,5
+EMNIST-Balanced / CNN,Trimmed Mean,ALIE,66.82,4
+EMNIST-Balanced / CNN,Trimmed Mean,Min-Max,25.45,3
+EMNIST-Balanced / CNN,Trimmed Mean,Min-Sum,34.35,3
+EMNIST-Balanced / CNN,Trimmed Mean,Magnitude,64.13,5
+EMNIST-Balanced / CNN,Trimmed Mean,Worst attack · global,37.11,2
+EMNIST-Balanced / CNN,Trimmed Mean,Worst attack · worst 10% of clients,26.83,2
+EMNIST-Balanced / CNN,Krum,Clean,78.49,5
+EMNIST-Balanced / CNN,Krum,Sign,7.35,2
+EMNIST-Balanced / CNN,Krum,IPM,78.64,5
+EMNIST-Balanced / CNN,Krum,Gaussian,78.49,5
+EMNIST-Balanced / CNN,Krum,ALIE,71.34,3
+EMNIST-Balanced / CNN,Krum,Min-Max,47.92,3
+EMNIST-Balanced / CNN,Krum,Min-Sum,4.12,3
+EMNIST-Balanced / CNN,Krum,Magnitude,78.49,5
+EMNIST-Balanced / CNN,Krum,Worst attack · global,5.12,2
+EMNIST-Balanced / CNN,Krum,Worst attack · worst 10% of clients,0.97,2
+EMNIST-Balanced / CNN,FLTrust,Clean,71.34,5
+EMNIST-Balanced / CNN,FLTrust,Sign,71.02,5
+EMNIST-Balanced / CNN,FLTrust,IPM,71.46,5
+EMNIST-Balanced / CNN,FLTrust,Gaussian,72.17,5
+EMNIST-Balanced / CNN,FLTrust,ALIE,75.48,5
+EMNIST-Balanced / CNN,FLTrust,Min-Max,63.45,5
+EMNIST-Balanced / CNN,FLTrust,Min-Sum,63.88,5
+EMNIST-Balanced / CNN,FLTrust,Magnitude,68.45,5
+EMNIST-Balanced / CNN,FLTrust,Worst attack · global,61.21,5
+EMNIST-Balanced / CNN,FLTrust,Worst attack · worst 10% of clients,50.22,5
+EMNIST-Balanced / CNN,BOBA (cls.),Clean,80.34,5
+EMNIST-Balanced / CNN,BOBA (cls.),Sign,73.19,5
+EMNIST-Balanced / CNN,BOBA (cls.),IPM,,
+EMNIST-Balanced / CNN,BOBA (cls.),Gaussian,80.45,5
+EMNIST-Balanced / CNN,BOBA (cls.),ALIE,78.91,5
+EMNIST-Balanced / CNN,BOBA (cls.),Min-Max,72.64,5
+EMNIST-Balanced / CNN,BOBA (cls.),Min-Sum,75.60,5
+EMNIST-Balanced / CNN,BOBA (cls.),Magnitude,79.59,5
+EMNIST-Balanced / CNN,BOBA (cls.),Worst attack · global,,
+EMNIST-Balanced / CNN,BOBA (cls.),Worst attack · worst 10% of clients,,
+EMNIST-Balanced / CNN,FedAA,Clean,78.15,5
+EMNIST-Balanced / CNN,FedAA,Sign,47.32,4
+EMNIST-Balanced / CNN,FedAA,IPM,71.70,2
+EMNIST-Balanced / CNN,FedAA,Gaussian,78.26,5
+EMNIST-Balanced / CNN,FedAA,ALIE,71.43,5
+EMNIST-Balanced / CNN,FedAA,Min-Max,75.34,5
+EMNIST-Balanced / CNN,FedAA,Min-Sum,60.20,5
+EMNIST-Balanced / CNN,FedAA,Magnitude,78.39,5
+EMNIST-Balanced / CNN,FedAA,Worst attack · global,30.43,2
+EMNIST-Balanced / CNN,FedAA,Worst attack · worst 10% of clients,23.53,2
+EMNIST-Balanced / CNN,FUSE,Clean,79.12,5
+EMNIST-Balanced / CNN,FUSE,Sign,79.51,5
+EMNIST-Balanced / CNN,FUSE,IPM,79.41,5
+EMNIST-Balanced / CNN,FUSE,Gaussian,79.67,5
+EMNIST-Balanced / CNN,FUSE,ALIE,79.61,5
+EMNIST-Balanced / CNN,FUSE,Min-Max,78.89,5
+EMNIST-Balanced / CNN,FUSE,Min-Sum,79.11,5
+EMNIST-Balanced / CNN,FUSE,Magnitude,79.12,5
+EMNIST-Balanced / CNN,FUSE,Worst attack · global,78.31,5
+EMNIST-Balanced / CNN,FUSE,Worst attack · worst 10% of clients,70.00,5
+AGNews / GRU,q-FFL,Clean,81.52,5
+AGNews / GRU,q-FFL,Sign,64.00,5
+AGNews / GRU,q-FFL,IPM,,
+AGNews / GRU,q-FFL,Gaussian,27.06,4
+AGNews / GRU,q-FFL,ALIE,73.23,5
+AGNews / GRU,q-FFL,Min-Max,40.49,5
+AGNews / GRU,q-FFL,Min-Sum,45.40,4
+AGNews / GRU,q-FFL,Magnitude,76.35,5
+AGNews / GRU,q-FFL,Worst attack · global,,
+AGNews / GRU,q-FFL,Worst attack · worst 10% of clients,,
+AGNews / GRU,H-nobs,Clean,81.52,5
+AGNews / GRU,H-nobs,Sign,26.69,3
+AGNews / GRU,H-nobs,IPM,81.62,5
+AGNews / GRU,H-nobs,Gaussian,81.52,5
+AGNews / GRU,H-nobs,ALIE,77.53,5
+AGNews / GRU,H-nobs,Min-Max,72.91,5
+AGNews / GRU,H-nobs,Min-Sum,73.71,5
+AGNews / GRU,H-nobs,Magnitude,81.52,5
+AGNews / GRU,H-nobs,Worst attack · global,26.69,3
+AGNews / GRU,H-nobs,Worst attack · worst 10% of clients,0.56,3
+AGNews / GRU,Trimmed Mean,Clean,81.57,5
+AGNews / GRU,Trimmed Mean,Sign,36.61,5
+AGNews / GRU,Trimmed Mean,IPM,35.88,5
+AGNews / GRU,Trimmed Mean,Gaussian,79.67,5
+AGNews / GRU,Trimmed Mean,ALIE,74.76,5
+AGNews / GRU,Trimmed Mean,Min-Max,38.63,5
+AGNews / GRU,Trimmed Mean,Min-Sum,39.37,5
+AGNews / GRU,Trimmed Mean,Magnitude,79.89,5
+AGNews / GRU,Trimmed Mean,Worst attack · global,30.85,5
+AGNews / GRU,Trimmed Mean,Worst attack · worst 10% of clients,5.71,5
+AGNews / GRU,Krum,Clean,72.69,5
+AGNews / GRU,Krum,Sign,77.17,5
+AGNews / GRU,Krum,IPM,76.62,5
+AGNews / GRU,Krum,Gaussian,72.69,5
+AGNews / GRU,Krum,ALIE,72.18,5
+AGNews / GRU,Krum,Min-Max,77.42,5
+AGNews / GRU,Krum,Min-Sum,74.77,5
+AGNews / GRU,Krum,Magnitude,72.69,5
+AGNews / GRU,Krum,Worst attack · global,64.43,5
+AGNews / GRU,Krum,Worst attack · worst 10% of clients,48.20,5
+AGNews / GRU,FLTrust,Clean,83.92,5
+AGNews / GRU,FLTrust,Sign,83.92,5
+AGNews / GRU,FLTrust,IPM,83.92,5
+AGNews / GRU,FLTrust,Gaussian,83.98,5
+AGNews / GRU,FLTrust,ALIE,77.19,5
+AGNews / GRU,FLTrust,Min-Max,66.82,5
+AGNews / GRU,FLTrust,Min-Sum,64.26,5
+AGNews / GRU,FLTrust,Magnitude,83.03,5
+AGNews / GRU,FLTrust,Worst attack · global,64.26,5
+AGNews / GRU,FLTrust,Worst attack · worst 10% of clients,45.46,5
+AGNews / GRU,BOBA (cls.),Clean,83.82,5
+AGNews / GRU,BOBA (cls.),Sign,60.57,5
+AGNews / GRU,BOBA (cls.),IPM,27.65,5
+AGNews / GRU,BOBA (cls.),Gaussian,83.82,5
+AGNews / GRU,BOBA (cls.),ALIE,80.82,5
+AGNews / GRU,BOBA (cls.),Min-Max,56.44,5
+AGNews / GRU,BOBA (cls.),Min-Sum,59.43,5
+AGNews / GRU,BOBA (cls.),Magnitude,83.53,5
+AGNews / GRU,BOBA (cls.),Worst attack · global,27.65,5
+AGNews / GRU,BOBA (cls.),Worst attack · worst 10% of clients,1.65,5
+AGNews / GRU,FedAA,Clean,78.36,5
+AGNews / GRU,FedAA,Sign,38.32,5
+AGNews / GRU,FedAA,IPM,57.68,2
+AGNews / GRU,FedAA,Gaussian,77.83,5
+AGNews / GRU,FedAA,ALIE,75.29,5
+AGNews / GRU,FedAA,Min-Max,41.18,5
+AGNews / GRU,FedAA,Min-Sum,40.34,5
+AGNews / GRU,FedAA,Magnitude,79.67,5
+AGNews / GRU,FedAA,Worst attack · global,31.29,2
+AGNews / GRU,FedAA,Worst attack · worst 10% of clients,4.44,2
+AGNews / GRU,FUSE,Clean,82.29,5
+AGNews / GRU,FUSE,Sign,80.46,4
+AGNews / GRU,FUSE,IPM,81.12,5
+AGNews / GRU,FUSE,Gaussian,82.17,5
+AGNews / GRU,FUSE,ALIE,78.62,5
+AGNews / GRU,FUSE,Min-Max,81.44,5
+AGNews / GRU,FUSE,Min-Sum,81.36,5
+AGNews / GRU,FUSE,Magnitude,82.29,5
+AGNews / GRU,FUSE,Worst attack · global,77.84,4
+AGNews / GRU,FUSE,Worst attack · worst 10% of clients,63.75,4

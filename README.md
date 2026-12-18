@@ -1,22 +1,16 @@
-# Tiantong Sun — personal research website
+# Tiantong Sun
 
-Static GitHub Pages website. No build or dependencies.
+[Research homepage](https://tiantongsun-hub.github.io/) · [FUSE](https://tiantongsun-hub.github.io/fuse.html) · [MATH500 note](https://tiantongsun-hub.github.io/math500.html)
 
-Publish the contents of this directory to the public repository
-`tiantongsun-hub/tiantongsun-hub.github.io`.
-In Settings → Pages choose Deploy from a branch → main → / (root).
-Expected URL after successful deployment: https://tiantongsun-hub.github.io/
+Static HTML, CSS and JavaScript for GitHub Pages. The site uses system fonts and all interactive examples run locally in the browser.
 
-Only public arXiv papers are linked. The unpublished shortcut-learning manuscript,
-local configuration and credentials are not included.
+## Research materials
 
-The user authorized publishing transcript-hust.pdf on November 4, 2026.
-It is the original March 18, 2025 HUST transcript and is not a final graduation transcript.
+- The [FUSE server implementation](https://github.com/tiantongsun-hub/fuse-qffl) contains the PyTorch aggregation code, example and tests.
+- The benchmark table in `fuse.html` and `fuse-results.csv` follows [Table 1 of FUSE](https://arxiv.org/pdf/2610.20264#page=6). Empty values denote unavailable results. The seed count is specific to each entry.
+- The MATH500 note compares archived correctness counts under two scoring rules. It contains aggregate counts only.
+- The HUST transcript is an interim record from March 2025.
 
-The resume was updated from the applicant-provided latest RESUME-STT.pdf on November 15, 2026.
-Current HUST GPA: 4.4/5. The homepage average is 89.7/100, consistent with
-the newer November 11, 2026 Chinese and English academic records.
-The historical transcript attachment has not been altered.
+## Preview
 
-Preview: `python -m http.server 8512 --bind 127.0.0.1`
-
+From the site directory, run `python -m http.server 8512 --bind 127.0.0.1` and open [the preview](http://127.0.0.1:8512/).
