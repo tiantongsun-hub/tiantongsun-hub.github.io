@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tiantong Sun · George Mason University</title>
-<meta name="description" content="Tiantong Sun studies trustworthy federated learning, privacy and LLM evaluation. Explore FUSE code and benchmarks, FedPix and an interactive MATH500 analysis.">
+<meta name="description" content="Tiantong Sun’s work on FUSE, FedPix and decodable shortcut codes, with interactive examples in federated learning and LLM evaluation.">
 <link rel="canonical" href="https://tiantongsun-hub.github.io/">
 <meta property="og:title" content="Tiantong Sun · George Mason University">
 <meta property="og:description" content="Fairness and robustness in federated learning, selective sharing and LLM evaluation.">
 <meta property="og:image" content="https://tiantongsun-hub.github.io/fuse-figure.png">
 <link rel="preload" href="Lato-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="research.css?v=academic1">
+<link rel="stylesheet" href="research.css?v=papers3">
 <script>
   // Preserve links to the example from the previous homepage.
   if (location.hash === '#demo') location.replace('fuse.html#demo');
@@ -30,15 +30,15 @@
 <main id="main">
   <div class="bio">
     <p>I’m a master’s student in <a href="https://cs.gmu.edu/">Computer Science at George Mason University</a> and a research intern at <a href="https://www.hust.edu.cn/">Huazhong University of Science and Technology</a> (HUST), where I work with <a href="https://dblp.org/pid/181/2832-88.html">Wei Chen</a>, <a href="https://xiaojin319.github.io/">Xiaojin Zhang</a> and <a href="https://www.cse.ust.hk/~qyang/">Qiang Yang</a>. I received my B.S. in Mathematics and Applied Mathematics from HUST.</p>
-    <p>I study <strong>trustworthy federated learning</strong>. My work asks which updates a server can trust (<a href="#fuse">FUSE</a>) and how much visual information clients need to share (<a href="#fedpix">FedPix</a>). I also study reasoning model evaluation after <a href="math500.html">post-training</a>.</p>
+    <p>I study <strong>trustworthy federated learning</strong>. I ask which updates a server can trust (<a href="#fuse">FUSE</a>), what clients need to share (<a href="#fedpix">FedPix</a>) and how models learn <a href="#shortcut-learning">shortcuts from protected images</a>. I also study reasoning model evaluation after <a href="math500.html">post-training</a>.</p>
     <p>I’m applying for Ph.D. positions starting in Fall 2027.</p>
   </div>
 
   <section id="research">
-    <div class="section-head"><h2>Selected papers</h2><span>* Equal contribution</span></div>
+    <div class="section-head"><h2>Papers</h2><span>* Equal contribution</span></div>
     <article class="paper" id="fuse">
-      <a class="teaser" href="fuse.html#geometry" aria-label="See why the class mixture in FUSE lies in a cone">
-        <img src="fuse-teaser.svg" width="210" height="132" alt="The fairness weight scales a mixture of two class updates along a ray in the cone.">
+      <a class="teaser" href="fuse-figure.png" aria-label="Enlarge the FUSE overview" data-caption="FUSE overview · Figure 2">
+        <img src="fuse-figure.png" width="1392" height="840" alt="FUSE uses trusted class updates to screen clients by scale and direction before aggregation.">
       </a>
       <div>
         <h3><a href="fuse.html">FUSE: Fairness-aware Update Screening against Byzantine Exploitation in <i>q</i>-Fair Federated Learning</a></h3>
@@ -57,21 +57,8 @@
     </article>
 
     <article class="paper" id="fedpix">
-      <a class="teaser" href="fedpix-figure.png" aria-label="Enlarge the FedPix method figure">
-        <svg viewBox="0 0 210 132" role="img" aria-labelledby="fedpix-t">
-          <title id="fedpix-t">Three original images and the compressed images shared by their clients, from the FedPix paper</title>
-          <defs><image id="source" href="fedpix-figure.png" width="720" height="628"/></defs>
-          <g font-family="Georgia, serif" font-size="14" font-style="italic" fill="#283547">
-            <text x="1" y="41">Input</text>
-            <text x="1" y="103">Shared</text>
-          </g>
-          <svg x="52" y="13" width="48" height="48" viewBox="26 457 124 123" preserveAspectRatio="none"><use href="#source"/></svg>
-          <svg x="106" y="13" width="48" height="48" viewBox="181 457 123 123" preserveAspectRatio="none"><use href="#source"/></svg>
-          <svg x="160" y="13" width="48" height="48" viewBox="453 457 123 123" preserveAspectRatio="none"><use href="#source"/></svg>
-          <svg x="52" y="75" width="48" height="48" viewBox="63 338 50 50"><use href="#source"/></svg>
-          <svg x="106" y="75" width="48" height="48" viewBox="217 338 50 50"><use href="#source"/></svg>
-          <svg x="160" y="75" width="48" height="48" viewBox="490 338 50 50"><use href="#source"/></svg>
-        </svg>
+      <a class="teaser" href="fedpix-figure.png" aria-label="Enlarge the FedPix method figure" data-caption="FedPix workflow · Figure 3">
+        <img src="fedpix-figure.png" width="720" height="628" alt="FedPix clients compress images and send them with their labels to the server for training.">
       </a>
       <div>
         <h3><a href="https://arxiv.org/abs/2610.21194">FedPix: Learning What to Share with Less Leakage in Federated Intelligence</a></h3>
@@ -79,10 +66,26 @@
         <p class="venue"><i>Preprint</i>, 2026 &nbsp;·&nbsp; <a href="https://arxiv.org/abs/2610.21194">arXiv:2610.21194</a></p>
         <div class="links">
           <a href="https://arxiv.org/pdf/2610.21194">Paper</a>
-          <a href="fedpix-figure.png">Method figure</a>
+          <a href="fedpix-figure.png" data-enlarge>Method figure</a>
           <a href="fedpix.bib" download>BibTeX</a>
         </div>
         <p class="takeaway">I proposed the compression algorithm and developed the proofs. We measured classification accuracy and how well an attacker could reconstruct the original images.</p>
+      </div>
+    </article>
+
+    <article class="paper" id="shortcut-learning">
+      <a class="teaser" href="shortcut-learning-figure.png" aria-label="Enlarge the LCSC method figure" data-caption="LCSC architecture · Figure 2">
+        <img src="shortcut-learning-figure.png" width="1596" height="744" loading="lazy" alt="LCSC learns a code for each class and adds it to images while preserving their labels.">
+      </a>
+      <div>
+        <h3><a href="shortcut-learning-figure.png" data-enlarge>From Unlearnable Outcomes to Decodable Shortcut Codes</a></h3>
+        <p class="authors">Jinlin Liu, <strong>Tiantong Sun</strong>, Wei Chen, Xiaojin Zhang</p>
+        <p class="venue"><i>Manuscript</i> &nbsp;·&nbsp; Second author</p>
+        <div class="links">
+          <a href="shortcut-learning-figure.png" data-enlarge>Method figure</a>
+          <a href="mailto:tsun20@gmu.edu?subject=Paper%20request%20%E2%80%94%20From%20Unlearnable%20Outcomes%20to%20Decodable%20Shortcut%20Codes">Request paper</a>
+        </div>
+        <p class="takeaway">Do models learn the image content or the code hidden in a perturbation? I helped refine the bilevel formulation and algorithm for studying these shortcuts in protected images.</p>
       </div>
     </article>
   </section>
@@ -100,11 +103,6 @@
 
   <section id="other">
     <h2>Other research</h2>
-    <article class="note" id="shortcut-learning">
-      <h3>From Unlearnable Outcomes to Decodable Shortcut Codes</h3>
-      <p>Jinlin Liu, <strong>Tiantong Sun</strong>, Wei Chen, Xiaojin Zhang</p>
-      <p>I helped refine the bilevel formulation and algorithm for studying the shortcuts that models learn from protected images. <a href="shortcut-learning-figure.png">Method figure</a></p>
-    </article>
     <article class="note" id="agents">
       <h3>When should one agent reuse another’s experience? <span>Research proposal</span></h3>
       <p>A strategy that helps the average user may hurt the person who receives it. I want to compare local memory, unconditional sharing and selective sharing on the same tasks, holding the token budget fixed and tracking which users lose accuracy.</p>
@@ -136,5 +134,38 @@
   </section>
 </main>
 <footer><span>Tiantong Sun &nbsp;·&nbsp; December 2026</span><a href="#top">Back to top ↑</a></footer>
+<dialog id="figure-view" aria-labelledby="figure-title">
+  <div class="between">
+    <strong id="figure-title"></strong>
+    <form method="dialog"><button autofocus>Close ×</button></form>
+  </div>
+  <div id="figure-image"></div>
+  <a id="original" target="_blank" rel="noopener">Open original image ↗</a>
+</dialog>
+<script>
+  const viewer = document.getElementById('figure-view');
+  if (typeof viewer.showModal === 'function') {
+    for (const link of document.querySelectorAll('.paper .teaser, .paper [data-enlarge]')) {
+      link.setAttribute('aria-haspopup','dialog');
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const figure = link.closest('.paper').querySelector('.teaser');
+        const image = figure.querySelector('img').cloneNode();
+        image.loading = 'eager';
+        document.getElementById('figure-title').textContent = figure.dataset.caption;
+        document.getElementById('figure-image').replaceChildren(image);
+        document.getElementById('original').href = figure.href;
+        viewer.showModal();
+      });
+    }
+    viewer.addEventListener('click', event => {
+      if (event.target !== viewer) return;
+      const box = viewer.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) viewer.close();
+    });
+  }
+</script>
 </body>
 </html>

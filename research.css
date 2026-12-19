@@ -37,11 +37,17 @@ main>section { margin-top:30px }
 .section-head { align-items:baseline; margin-bottom:17px }
 .section-head h2 { margin:0 }
 .section-head span,figcaption,footer,.small,.meta { font-size:14px; color:var(--muted) }
-.paper { display:grid; grid-template-columns:21.5% minmax(0,1fr); column-gap:3.4%; align-items:center; line-height:1.39; font-size:15px }
+.paper { display:grid; grid-template-columns:28% minmax(0,1fr); column-gap:3.4%; align-items:center; line-height:1.39; font-size:15px }
 .paper+.paper { margin-top:26px }
-.teaser { display:block }
-.teaser>img,.teaser>svg { display:block; width:100%; height:auto }
-.teaser svg svg { overflow:hidden }
+.teaser { display:block; cursor:zoom-in }
+.teaser img { display:block; width:100%; height:auto }
+#fedpix .teaser { max-width:200px; justify-self:center }
+#figure-view { max-width:96vw; max-height:95vh; max-height:95dvh; padding:12px 18px 15px; border:0; border-radius:7px; color:var(--ink); font-size:15px }
+#figure-view::backdrop { background:rgba(13,23,37,.73) }
+#figure-view .between { gap:3px 12px }
+#figure-view button { padding:7px 4px }
+#figure-image img { display:block; margin:12px auto; width:auto; height:auto; max-width:100%; max-height:calc(95vh - 130px); max-height:calc(95dvh - 130px) }
+html:has(#figure-view[open]) { overflow:hidden }
 .authors { margin:5px 0 0 }
 .venue { margin:2px 0 0; color:#435066 }
 .paper .links { margin-top:2px }
@@ -100,7 +106,9 @@ button { font:inherit; font-size:15px; cursor:pointer; color:var(--link); border
   .identity .links { font-size:15px }
   h1 { font-size:32px }
   .paper { display:flex; flex-direction:column-reverse; gap:10px; align-items:stretch; font-size:15.5px }
-  .teaser { width:190px; max-width:85%; align-self:center }
+  .teaser { width:min(100%,440px); align-self:center }
+  #fedpix .teaser { max-width:300px }
+  #figure-view { padding:9px 12px 12px; font-size:14px }
   .paper+.paper { margin-top:20px }
   h3 { font-size:17.5px }
   .paper .links { margin-top:4px; row-gap:4px }
