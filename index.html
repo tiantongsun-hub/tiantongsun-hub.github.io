@@ -7,10 +7,10 @@
 <meta name="description" content="Tiantong Sun’s work on FUSE, FedPix and decodable shortcut codes, with interactive examples in federated learning and LLM evaluation.">
 <link rel="canonical" href="https://tiantongsun-hub.github.io/">
 <meta property="og:title" content="Tiantong Sun · George Mason University">
-<meta property="og:description" content="Fairness and robustness in federated learning, selective sharing and LLM evaluation.">
+<meta property="og:description" content="Trustworthy federated learning, multi-agent reasoning and LLM evaluation.">
 <meta property="og:image" content="https://tiantongsun-hub.github.io/fuse-figure.png">
 <link rel="preload" href="Lato-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="research.css?v=papers3">
+<link rel="stylesheet" href="research.css?v=agents1">
 <script>
   // Preserve links to the example from the previous homepage.
   if (location.hash === '#demo') location.replace('fuse.html#demo');
@@ -30,9 +30,34 @@
 <main id="main">
   <div class="bio">
     <p>I’m a master’s student in <a href="https://cs.gmu.edu/">Computer Science at George Mason University</a> and a research intern at <a href="https://www.hust.edu.cn/">Huazhong University of Science and Technology</a> (HUST), where I work with <a href="https://dblp.org/pid/181/2832-88.html">Wei Chen</a>, <a href="https://xiaojin319.github.io/">Xiaojin Zhang</a> and <a href="https://www.cse.ust.hk/~qyang/">Qiang Yang</a>. I received my B.S. in Mathematics and Applied Mathematics from HUST.</p>
-    <p>I study <strong>trustworthy federated learning</strong>. I ask which updates a server can trust (<a href="#fuse">FUSE</a>), what clients need to share (<a href="#fedpix">FedPix</a>) and how models learn <a href="#shortcut-learning">shortcuts from protected images</a>. I also study reasoning model evaluation after <a href="math500.html">post-training</a>.</p>
+    <p>I study <strong>trustworthy federated learning</strong>. I ask which updates a server can trust (<a href="#fuse">FUSE</a>), what clients need to share (<a href="#fedpix">FedPix</a>) and how models learn <a href="#shortcut-learning">shortcuts from protected images</a>. In <a href="#multi-agent">multi-agent systems</a>, I ask when two agreeing agents actually provide independent evidence. I also study <a href="math500.html">reasoning model evaluation</a>.</p>
     <p>I’m applying for Ph.D. positions starting in Fall 2027.</p>
   </div>
+
+  <section id="multi-agent" aria-labelledby="agents-title">
+    <div class="section-head"><h2 id="agents-title">When does agreement count as evidence?</h2><span>Ongoing research</span></div>
+    <div class="agent-questions">
+      <article id="agent-mistakes">
+        <h3>How do mistakes spread?</h3>
+        <p>If a teammate quotes a real number from the wrong year, will an agent with the original table catch the mistake or repeat it?</p>
+      </article>
+      <article id="evidence-allocation">
+        <h3>Who needs to see the evidence?</h3>
+        <p>When agents see different parts of a document, who needs access to the source for a correction to reach the team’s final answer?</p>
+      </article>
+    </div>
+    <p class="agent-next"><strong>Next experiment.</strong> Keep the source reader’s correction fixed and vary only an earlier message. Does the agent writing the final answer still use the correction?</p>
+    <details id="agent-reading">
+      <summary>How the question evolved, 2023–2026</summary>
+      <ol>
+        <li><b>2023</b><span>Can debate improve reasoning? <a href="https://arxiv.org/abs/2305.14325">Du et al.</a> had models propose answers and challenge one another over several rounds.</span></li>
+        <li><b>2024</b><span>Would independent attempts work as well? <a href="https://proceedings.mlr.press/v235/smit24a.html">Smit et al.</a> found that debate did not consistently beat alternatives such as self-consistency.</span></li>
+        <li><b>2025</b><span>Where does a team go wrong? <a href="https://arxiv.org/abs/2503.13657">Cemri et al.</a> separated failures in system design, coordination and verification.</span></li>
+        <li><b>2026</b><span>Which messages should an agent trust? <a href="https://arxiv.org/abs/2605.09076">Lee et al.</a> study how agents filter unreliable messages. <a href="https://arxiv.org/abs/2610.37571">TeamGym</a> asks how teams decide when information is distributed.</span></li>
+      </ol>
+      <p>My question connects the two. If a reviewer has already heard a proposed answer, when should the team count that review as a second check?</p>
+    </details>
+  </section>
 
   <section id="research">
     <div class="section-head"><h2>Papers</h2><span>* Equal contribution</span></div>
